@@ -1,0 +1,578 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\M}{\mathrm{M}}
+\newcommand{\m}{\mathrm{m}}
+\newcommand{\Nf}{N_{\mathrm f}}
+\newcommand{\Nt}{N_{\triangle}}
+\newcommand{\Nb}{N_{\mathrm b}}
+\title{Ground state of the Ising antiferromagnet on the dodecagonal square--triangle tiling}
+\author{(draft section)}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the nearest-neighbour Ising antiferromagnet on the ideal twelvefold
+square--triangle tiling we determine the ground-state energy exactly.
+The number of frustrated bonds is $\Nf=\Nt/2+c_1+c_4$, where $c_1$ and $c_4$
+count the isolated triangles and the four-triangle clusters; the inflation rule
+gives $c_1+c_4=2V'$, twice the number of vertices of the parent tiling, so that
+the frustrated fraction of bonds is $2-\sqrt3$ and
+$E_0/(J\Nb)=-(2\sqrt3-3)$. The ground states are in bijection with the perfect
+matchings of a planar graph, which gives a residual entropy
+$s_0\simeq0.1354\,k_{\mathrm B}$ per spin.
+\end{abstract}
+
+\section{Model and formulation}
+
+Spins $s_i=\pm1$ sit on the vertices of a tiling of the plane by unit squares
+and unit equilateral triangles, with $H=J\sum_{\langle ij\rangle}s_is_j$,
+$J>0$. A bond is \emph{frustrated} if $s_i=s_j$; with $\Nf$ frustrated bonds
+out of $\Nb$,
+\begin{equation}
+E=-J(\Nb-2\Nf).
+\end{equation}
+Around a triangle the number of frustrated bonds is odd, around a square it is
+even. Passing to the dual graph (one node per tile, one link per bond), a set
+$F$ of bonds is the frustrated set of a spin configuration exactly when every
+triangle has odd and every square has even degree in $F$: $F$ is a
+\emph{$T$-join} with $T$ the set of triangles. (On a torus two further parity
+conditions on non-contractible loops apply; they do not affect densities.)
+Hence
+\begin{equation}
+\Nf\ \ge\ \Nt/2 ,
+\end{equation}
+with equality only if the triangles can be perfectly matched through shared
+edges. We call a maximal edge-connected set of triangles a \emph{cluster}.
+
+\section{Inflation rule and parities}
+
+Let $\omega=e^{i\pi/6}$. Bond directions are labelled by $k\in\mathbb Z_{12}$
+(direction $\omega^k$), and the \emph{parity} of a bond is $k \bmod 2$. The
+three bonds of a triangle have equal parity (the parity $q$ of the triangle);
+adjacent sides of a square have opposite parity.
+
+The tilings considered have only the vertex types
+$A=3^6$, $B=3^2.4.3.4$ and $C=3^3.4^2$. At every such vertex at least three
+bonds share a parity; this majority parity is $p_v$. A bond $e$ is
+\emph{major} ($\M$) at an end $v$ if its parity equals $p_v$ and \emph{minor}
+($\m$) otherwise; bonds are thus of type $\M\M$, $\M\m$ or $\m\m$.
+At a $B$ vertex the triangle lying between the two squares (the \emph{lone
+triangle}) has parity $\ne p_v$ and its two bonds at $v$ are the minor bonds;
+at a $C$ vertex the single minor bond separates the two squares; an $A$ vertex
+has no minor bond. For a triangle $\Delta$ let $m(\Delta)$ be the number of its
+corners $v$ with $p_v\neq q(\Delta)$, i.e.\ the number of corners at which
+$\Delta$ is the lone triangle.
+
+\paragraph{Inflation.} With $s=2+\sqrt3$, the tiling $\mathcal T_n$ is obtained
+from $\mathcal T'=\mathcal T_{n-1}$ as follows (Stampfli inflation with the
+majority rule). Every vertex $v$ of $\mathcal T'$ is mapped to $c_v=s\,v$ and
+decorated by a dodecagon: the centre $c_v$, six \emph{hexagon vertices}
+$h_k=c_v+\omega^k$ with $k\equiv p_v \pmod 2$, and twelve \emph{ring vertices}
+$r_k=c_v+\omega^k+\omega^{k+1}$. Dodecagons of neighbouring vertices share an
+edge. The dodecagon contains six \emph{hexagon triangles} $(c_v,h_k,h_{k+2})$,
+six \emph{ring triangles} $\rho(v,k)=(h_k,r_{k-1},r_k)$, $k\equiv p_v$, and six
+\emph{ring squares} $R(v,k)=(h_{k-1},h_{k+1},r_k,r_{k-1})$, $k\not\equiv p_v$.
+The remaining tiles are one \emph{gap triangle} at the centre of every parent
+triangle and, in every parent square, an \emph{inner square} surrounded by four
+\emph{star triangles}, one on each side. The seed $\mathcal T_0$ is the
+triangular lattice.
+
+The boundary edge $k$ of the dodecagon of $v$ (joining $r_{k-1}$ and $r_k$)
+faces: the dodecagon of the neighbour $u$ if $k$ is the direction of a parent
+bond $(v,u)$; the gap triangle if $k$ bisects a triangle corner $(d,d+2)$ at
+$v$; and a star triangle if $k\in\{d+1,d+2\}$ lies in a square corner $(d,d+3)$
+(the star triangle on the side adjacent to $k$).
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_inflation.pdf}
+\caption{Inflation step. Dashed lines: parent tiling scaled by $s=2+\sqrt3$.
+Every parent vertex carries a dodecagon made of six hexagon triangles, six ring
+triangles and six ring squares; the hexagon orientation follows the majority
+parity of the parent bonds. Parent triangles contribute a gap triangle, parent
+squares an inner square with four star triangles.}
+\label{fig:inflation}
+\end{figure}
+\begin{lemma}[Vertices of the inflated tiling]\label{lem:vert}
+The vertices of $\mathcal T_n$ are of the following kinds.
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+new vertex & type & $p$ & lone triangle\\
+\midrule
+centre $c_v$ & $A$ & $p_v$ & --\\
+hexagon vertex $h_k$ & $B$ & $p_v$ & ring triangle $\rho(v,k)$\\
+inner-square vertex at corner $v$ & $B$ & $1-p_v$ & star triangle on the side major at $v$\\
+side vertex of an $\M\M$ bond & $B$ & parity of $d+1$ & gap/star triangle of its tile\\
+side vertex of an $\M\m$ bond & $B$ & parity of $d$ & ring triangle of the major end\\
+side vertex of an $\m\m$ bond & $C$ & parity of $d$ & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here a \emph{side vertex} of a parent bond $e=(v,u)$ of direction $d$ is one of
+the two ring vertices $r_d,r_{d-1}$ of $v$ shared with the dodecagon of $u$;
+one lies in each tile adjacent to $e$. In particular $\mathcal T_n$ has only
+vertices of types $A,B,C$, and the minor bond of every $C$ vertex joins the two
+side vertices of the same parent bond, so it is of type $\m\m$.
+\end{lemma}
+\begin{proof}
+Direct computation of the bond directions at each vertex.
+At $h_k$ they are $k-1,k+1,k+4,k+6,k+8$.
+At the inner-square vertex $r_{j}$, $j=d+1$, of a square corner $(d,d+3)$ they
+are $j-1,j+2,j+4,j+9$ and $j+6$ (if $j+1\equiv p_v$) or $j+7$ (if $j\equiv
+p_v$). At the side vertex $r_d$ of a bond of direction $d$ they are
+$d+2,d+4,d+9$, together with $d+7$ ($e$ major at $v$) or $d+6$ ($e$ minor at
+$v$), and $d+11$ ($e$ major at $u$) or $d$ ($e$ minor at $u$). Sorting the
+directions gives the gap sequences $(2,2,3,2,3)$ or $(2,2,2,3,3)$ and the
+stated majority parity and lone triangle in each case.
+\end{proof}
+
+\begin{lemma}\label{lem:m}
+Every triangle of an inflated tiling has $m\in\{0,1,3\}$. More precisely:
+hexagon triangles have $m=0$; a ring triangle has $m=3$ if it sits on an
+$\M\m$ bond at its major end and $m=1$ otherwise; the gap triangle of a parent
+triangle has $m$ equal to the number of $\M\M$ bonds of the parent, which is
+$3,1,0$ for parent values $m'=0,1,3$; the star triangle on a side $e$ of a
+parent square has $m=0,1,3$ for $e$ of type $\m\m,\M\m,\M\M$.
+\end{lemma}
+\begin{proof}
+Read off from Lemma~\ref{lem:vert} at how many of its corners each triangle is
+the lone triangle. For the gap triangle the three corners are the side vertices
+of the three parent bonds, and it is lone exactly at those of $\M\M$ bonds; three
+corner parities can produce $3$, $1$ or $0$ such bonds, never $2$. For a star
+triangle on $e=(v,u)$ the count is
+$[e\text{ major at }v]+[e\text{ major at }u]+[e\text{ of type }\M\M]$.
+\end{proof}
+
+\begin{lemma}\label{lem:sq}
+In every $\mathcal T_n$ each square has exactly one $\M\M$ side, one $\m\m$
+side and two $\M\m$ sides.
+\end{lemma}
+\begin{proof}
+At each corner of a square exactly one of the two sides is major. A short
+enumeration shows that the side types are $(\M\M,\M\m,\M\m,\m\m)$ in some
+cyclic arrangement if and only if the four corner parities are neither all
+equal nor alternating. We prove this property by induction on $n$; it is void
+for $\mathcal T_0$. An inner square has corner parities $1-p_v$, the complement
+of those of its parent square, which satisfies the property. A ring square
+$R(v,k)$ has two adjacent corners $h_{k\pm1}$ of parity $p_v$, so the
+alternating case is excluded; all four are equal only if both ring vertices
+have parity $p_v$. By Lemma~\ref{lem:vert}: if $k$ is a (minor) parent bond,
+both ring vertices are its side vertices and have the parity of $k$, which is
+$\ne p_v$; if $k$ lies in a square corner, one ring vertex is an inner-square
+vertex of parity $1-p_v$; if $k$ bisects a triangle corner, both are equal to
+$p_v$ only if both parent bonds of that corner are $\M\m$ with major end $v$,
+i.e.\ the parent triangle has $m=2$, which is excluded by Lemma~\ref{lem:m}
+(and trivially for $\mathcal T_0$).
+\end{proof}
+
+\begin{lemma}[Counting]\label{lem:count}
+In an inflated tiling with $T$ triangles, $S$ squares and $V=T/2+S$ vertices,
+every $\M\m$ bond is adjacent to exactly one square and one triangle, the
+number of $\M\m$ bonds is $2S$, and the number $t_1$ of triangles with $m=1$
+equals $S$.
+\end{lemma}
+\begin{proof}
+The minor end of an $\M\m$ bond is not an $A$ vertex, and not a $C$ vertex by
+the last statement of Lemma~\ref{lem:vert}; at a $B$ vertex the minor bonds
+separate the lone triangle from a square. Each square has two $\M\m$ sides
+(Lemma~\ref{lem:sq}), so there are $2S$ such bonds. A triangle with $m=1$ has
+two $\M\m$ bonds and triangles with $m=0,3$ have none, so there are also $2t_1$.
+\end{proof}
+
+\section{Clusters}
+
+From the description of the inflated tiling, a ring triangle touches two ring
+squares and, across its base, one outside tile; a gap triangle touches three
+dodecagons; a star triangle touches the inner square and two dodecagons. Using
+Lemma~\ref{lem:vert} to decide whether the tile across a boundary edge is a
+ring triangle or a ring square, one finds (primes refer to the parent tiling):
+
+\begin{proposition}\label{prop:clusters}
+The clusters of $\mathcal T_n$ ($n\ge1$) are
+\begin{itemize}\itemsep0pt
+\item the central hexagon of every dodecagon (size 6; $V'$ of them);
+\item on every $\M\M$ parent bond the two facing ring triangles (\emph{ring pair});
+\item on every $\M\m$ parent bond the ring triangle of the major end, isolated
+(\emph{edge single});
+\item in a parent triangle with $m'=0,1,3$: the gap triangle alone (\emph{gap
+single}), with one ring triangle (\emph{gap pair}), or with three ring triangles
+attached to it (\emph{4-star});
+\item in a parent square: on the $\M\M$ side the star triangle alone (\emph{star
+single}), on each $\M\m$ side the star triangle with the ring triangle of the
+minor end (\emph{star pair}), on the $\m\m$ side the star triangle between two
+ring triangles (\emph{triple}).
+\end{itemize}
+Hence cluster sizes are $1,2,3,4,6$, with
+\begin{equation}
+c_6=V',\qquad c_4=t_3',\qquad c_3=S',\qquad c_1=2S'+S'+t_0' ,
+\end{equation}
+and, by Lemma~\ref{lem:count},
+\begin{equation}\label{eq:2V}
+c_1+c_4=3S'+t_0'+t_3'=T'+2S'=2V'.
+\end{equation}
+\end{proposition}
+
+Since triangles with $m=3$ are exactly the isolated ones (Lemma~\ref{lem:m}),
+$c_4=c_1'$ and $c_1=2V'-c_1'$. With $N_\triangle=4sV'$ in the limit this gives
+the fractions of triangles in clusters of each size,
+\begin{equation}
+f_1=\tfrac18,\quad
+f_2=\tfrac{27}{8}-\tfrac74\sqrt3,\quad
+f_3=\tfrac{21\sqrt3-36}{4},\quad
+f_4=\tfrac{7-4\sqrt3}{2},\quad
+f_6=\tfrac32(2-\sqrt3),
+\end{equation}
+i.e.\ $12.5\%$, $34.4\%$, $9.3\%$, $3.6\%$ and $40.2\%$.
+
+\section{Ground-state energy}
+
+\begin{theorem}\label{thm:main}
+For every $n\ge1$ the minimal number of frustrated bonds on $\mathcal T_n$ is
+\begin{equation}
+\Nf=\frac{\Nt}{2}+c_1+c_4=\frac{\Nt}{2}+2V_{n-1}.
+\end{equation}
+In the limit $n\to\infty$,
+\begin{equation}
+\frac{\Nf}{\Nt}=\frac{3-\sqrt3}{2},\qquad
+\frac{\Nf}{\Nb}=2-\sqrt3,\qquad
+\frac{E_0}{J\Nb}=-(2\sqrt3-3)\simeq-0.4641 .
+\end{equation}
+\end{theorem}
+For comparison $E_0/(J\Nb)=-1/3$ on the triangular lattice and $-3/5$ on the
+$\sigma$ phase $3^2.4.3.4$ (the Shastry--Sutherland lattice), where all
+triangles pair up.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/fig_clusters_groundstate.pdf}
+\caption{Triangle clusters of the ideal tiling, coloured by size, and the
+frustrated bonds (thick) of the ground state produced by the construction of
+Sec.~\ref{sec:upper}. Triangles are paired through a shared frustrated bond;
+each isolated triangle is paired across one square (two frustrated bonds on
+that square); in a 4-star the central triangle is frustrated on all three bonds.}
+\label{fig:gs}
+\end{figure}
+\subsection{Lower bound}
+
+A \emph{$T$-cut} is the set $\delta(X)$ of dual links leaving a set $X$ of
+tiles that contains an odd number of triangles; every $T$-join meets every
+$T$-cut. If weights $w(X)\ge0$ are such that every link carries total weight
+at most $1$, then $\Nf\ge\sum_Xw(X)$. We choose
+\begin{itemize}\itemsep0pt
+\item $w=\tfrac12$ on $\delta(\{t\})$ for every triangle $t$ that is neither
+isolated nor in a 4-star;
+\item for an isolated triangle $t$: $w=1$ on $\delta(\{t\})$ and
+$w=\tfrac12$ on $\delta(X_t)$, where $X_t$ is $t$ with its three neighbouring
+squares;
+\item in a 4-star: $w=1$ on $\delta(\{\ell\})$ for the three outer triangles
+$\ell$ and $w=0$ for the central one.
+\end{itemize}
+The total weight is $\Nt/2+c_1+c_4$. The loads are at most $1$ provided
+(i) no square is adjacent to two isolated triangles and (ii) no square adjacent
+to an isolated triangle is adjacent to an outer triangle of a 4-star.
+
+\emph{(i).} An inner square has a single $\M\M$ side, hence a single star
+single. For a ring square $R(v,k)$ the candidates are the ring triangles
+$\rho(v,k\pm1)$ and the tile across the boundary edge $k$. If $k$ is a minor
+parent bond, $\rho(v,k\pm1)$ are attached to a gap or star triangle, so only the
+tile across can be isolated. If $k$ lies in a square corner next to the side
+$e$ major at $v$, the candidates are the edge single on $e$ ($e$ of type
+$\M\m$) and the star single on $e$ ($e$ of type $\M\M$), which exclude each
+other. If $k$ bisects a triangle corner (major at $v$), the candidates are the
+edge singles on the two parent bonds and the gap single; two of them would
+require $m'=2$.
+\emph{(ii).} The outer triangles of a 4-star touch the ring squares facing the
+bonds of a parent triangle with $m'=3$; these bonds are $\m\m$, so the tile
+across is a ring square and no isolated triangle is adjacent. \qed
+
+\subsection{Upper bound: local construction}\label{sec:upper}
+
+A $T$-join attaining the bound is specified by giving every isolated triangle
+(\emph{single}) a partner triangle across one square, such that the triangles
+not taken can be perfectly matched inside their clusters; 4-stars are left
+untouched (centre frustrated on all three bonds). A cluster allows the
+following sets to be taken: a pair, none or both; a triple, one end or all
+three; a hexagon, none, two adjacent, two opposite, four leaving two adjacent,
+or all six. Consequently a closed unit containing one triple must contain an
+odd number of singles.
+
+A ring square $R(v,k)$ is adjacent to $\rho(v,k\pm1)$, to one hexagon triangle
+and to the tile across edge $k$. This gives the moves used below
+(notation of Proposition~\ref{prop:clusters}, all objects in the parent tiling
+$\mathcal T'$):
+\begin{itemize}\itemsep0pt
+\item[(a)] The edge single $b(e)$ of an $\M\m$ side $e$ of a square $W$,
+major at corner $a$, reaches the ring triangle of $a$ in the corner of $W$
+next to the other side at $a$ (which is minor at $a$): an end of the triple if
+that side is $\m\m$, the attached triangle of its star pair if it is $\M\m$.
+\item[(b)] The star single $\sigma^*(W)$ reaches the other three star triangles
+of $W$ through the inner square, and both members of the ring pair on its
+$\M\M$ side.
+\item[(c)] The gap single $g(\Delta)$ reaches, at each corner $a$ of $\Delta$,
+the ring-pair members $\rho(a{\to}b)$, $\rho(a{\to}c)$ on the two sides and a
+hexagon triangle of the hexagon at $a$.
+\item[(d)] In a triangle $X=(a,b,u)$ with $m=1$ and minor corner $u$, the edge
+single $b((a,u))$ reaches the member $\rho(a{\to}b)$ of the ring pair on the
+$\M\M$ side $(a,b)$.
+\end{itemize}
+
+\paragraph{Standard units.}
+\emph{Square unit.} Label the sides of a square $W$ of $\mathcal T'$ cyclically.
+If the $\M\M$ side is opposite to the $\m\m$ side, both edge singles are major
+at the ends of the $\m\m$ side and take the two ends of the triple by (a); the
+star single takes its middle by (b). If the $\M\M$ side $s_1$ is adjacent to
+the $\m\m$ side $s_4$, with $\M\m$ sides $s_2,s_3$ in between, the edge single
+of $s_3$ takes the adjacent end of the triple, the edge single of $s_2$ takes
+the attached ring triangle of the star pair on $s_3$, both by (a), and the
+star single takes the star triangle of $s_3$.
+\emph{Centre unit.} Around a dodecagon centre of $\mathcal T'$ the six hexagon
+triangles have $m=0$; their gap singles take the six triangles of the hexagon
+placed at that centre in $\mathcal T_n$, by (c).
+
+These units cover all edge singles (each $\M\m$ bond belongs to one square),
+all star singles and the gap singles of hexagon triangles. By
+Lemma~\ref{lem:m} the remaining gap singles belong to the triangles of
+$\mathcal T'$ with $m=0$ that are either the centre of a 4-star ($\beta$) or the
+middle of a triple ($\gamma$). Their neighbours have $m=1$ or are squares, and
+by the parity remark they cannot close with standard units.
+
+\paragraph{Borrowing.} Let $\Delta$ be a $\beta$ or $\gamma$ triangle and $X$
+an adjacent triangle with $m=1$ sharing the $\M\M$ side $(a,c)$, minor corner
+$u$. By (c) and (d), $b((a,u))$ and $g(\Delta)$ can take the ring pair on
+$(a,c)$: $b$ takes $\rho(a{\to}c)$ and $g$ takes $\rho(c{\to}a)$. The square
+$W$ that contained $b((a,u))$ is then \emph{depleted} and is closed as follows:
+its other edge single takes an end of the triple, and its star single together
+with the gap single across the $\M\M$ side of $W$ take the ring pair on that
+side by (b), (c). In all cases below $W$ is a ring square of $\mathcal T'$;
+its $\M\M$ side is a hexagon edge, the triangle across is a hexagon triangle,
+and the hexagon of $\mathcal T_n$ at that centre loses one taker. It remains
+admissible if exactly two adjacent ring squares of the same dodecagon are
+depleted.
+
+\paragraph{Gadgets.} $\beta$ and $\gamma$ triangles of $\mathcal T'$ arise from
+the $\m\m$ bonds $\tilde e=(\tilde v,\tilde u)$ of the grandparent tiling
+$\mathcal T''$: the two side vertices $y,y'$ of $\tilde e$ are $C$ vertices,
+the middle triangle at each is the star triangle of the adjacent square
+($\gamma$) or the gap triangle of the adjacent triangle, which then has $m=3$
+($\beta$, common to its three sides). The ring squares of $\tilde v$ and
+$\tilde u$ facing $\tilde e$ have corners $(h,y,y',h')$ with $(h,h')$ of type
+$\M\M$, $(y,y')$ of type $\m\m$ and both remaining sides major at $y$, $y'$,
+so both of their edge singles can take a triple end. Two triangles cannot both
+have $m=3$ across a bond, since $m=3$ triangles are isolated. Two cases remain.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_gadgets.pdf}
+\caption{The two gadgets. Arrows join each isolated triangle to its partner;
+dotted lines are the parent tiling. Thick outlines mark the depleted parent
+squares, which occur as adjacent pairs of ring squares of one parent dodecagon.
+(a) Square--square $\mathrm{mm}$ bond of the grandparent tiling: two $\gamma$
+singles. (b) Grandparent triangle with $m=3$: one $\beta$ and three $\gamma$
+singles.}
+\label{fig:gadgets}
+\end{figure}
+\emph{Square--square bond.} Both ends are $C$ vertices with a single minor
+bond. Choose one end $\tilde v$; let $Y,Y'$ be the two squares and $W_0$ the
+ring square of $\tilde v$ facing $\tilde e$, with hexagon vertices $h$ (next to
+$y$) and $h'$ (next to $y'$). The $\gamma$ triangle of $Y$ borrows $b((y,h))$
+from $W_0$, whose remaining single $b((y',h'))$ takes the triple end at $y'$.
+The $\gamma$ triangle of $Y'$ borrows the other edge single
+$b((x',h'))$ of the ring triangle $(y',x',h')$ of $\tilde v$, where $x'$ is the
+inner-square vertex of $Y'$ at $\tilde v$; it belongs to the ring square $W_1$
+of $\tilde v$ in the corner of $Y'$, which is adjacent to $W_0$ around the
+dodecagon. In $W_1=(h'',h',x',r)$ the side $(h'',h')$ is $\M\M$, $(h',x')$ is
+$\M\m$ with major end $x'$, $(x',r)$ is minor at $x'$ and $(r,h'')$ is minor at
+$h''$; exactly one of the last two is major at $r$ and the other is the $\m\m$
+side, so the remaining edge single is major at $r$, an end of the $\m\m$ side,
+and takes a triple end.
+
+\emph{Triangle with $m=3$.} Let its corners be $\tilde v_1,\tilde v_2,\tilde
+v_3$, $\tilde e_i$ the side opposite to $\tilde v_i$, with side vertices $y_i$
+(in the adjacent square, carrying $\gamma_i$) and $z_i$ (in the triangle); the
+$\beta$ triangle is $(z_1,z_2,z_3)$ and the outer triangle of the 4-star at
+$\tilde v_j$ is $L_j=(z_k,z_l,h'_j)$. Let $W(i;j)$ be the ring square of
+$\tilde v_j$ facing $\tilde e_i$ ($j\neq i$). Then $\gamma_1$ borrows from
+$W(1;2)$ and $\gamma_3$ from $W(3;2)$ the edge single at $y_1$, $y_3$;
+$\gamma_2$ borrows from $W(2;1)$ the edge single at $y_2$; and $\beta$ borrows
+from $W(3;1)$ the edge single $b((z_3,h'_1))$ of $L_1$, the two taking the ring
+pair on $(z_2,z_3)$. The depleted squares are the two ring squares facing the
+two minor bonds of $\tilde v_2$ and those of $\tilde v_1$, adjacent in each
+dodecagon.
+
+A $C$ vertex of $\mathcal T''$ has one $\m\m$ bond and a $B$ vertex whose lone
+triangle has $m=3$ belongs to one such triangle, so each dodecagon of
+$\mathcal T'$ is used by at most one gadget, and gadgets do not interfere. In
+the result every single is used once, every pair loses none or both of its
+triangles, every triple one end or all three, every hexagon at a centre four
+or six triangles and no other hexagon is touched. This proves the upper bound
+for $n\ge2$; for $n=1$ it is checked directly ($\Nf=9$ per dodecagon). \qed
+
+\begin{remark}
+The following were verified by exhaustive computation on periodic
+approximants (up to $489\,061$ spins): the statements of
+Lemmas~\ref{lem:m}--\ref{lem:count} for $\mathcal T_0,\dots,\mathcal T_5$; the
+admissibility of the weights of the lower bound for $n=1,\dots,4$; and the
+construction above (every single used once, adjacency of every pair through a
+square, perfect matchability of every cluster remainder) for $n=2,\dots,5$.
+Independent minimum-weight matching gives the same $\Nf$ for $n\le3$.
+\end{remark}
+
+\section{Residual entropy}
+
+Because the lower bound is tight, complementary slackness characterises the
+ground states: a $T$-join is minimal if and only if every triangle outside the
+4-stars has degree one, every 4-star centre has degree three, and every single
+is joined through exactly one of its squares to exactly one further triangle.
+Ground states are therefore the perfect matchings of the planar graph $G'$
+whose nodes are the triangles (4-stars removed) and whose links are shared
+edges and the connections ``single--square--triangle''. We counted them with the
+Kasteleyn--Pfaffian method.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & spins $N$ & $\ln g$ & $\ln g/N$\\
+\midrule
+2 & 181 & 25.28 & 0.13967\\
+3 & 2\,521 & 342.03 & 0.13567\\
+4 & 35\,113 & 4\,754.86 & 0.13542\\
+5 & 489\,061 & 66\,219.06 & 0.13540\\
+\bottomrule
+\end{tabular}
+\end{center}
+The residual entropy is $s_0\simeq0.1354\,k_{\mathrm B}$ per spin
+($0.1263$ per triangle), about $42\%$ of the triangular-lattice value $0.3231$.
+The two matchings of each untouched hexagon alone would give
+$\ln2/(7+4\sqrt3)\simeq0.050$; the rest comes from the choice of partner of the
+singles. $G'$ is connected apart from the 4-stars and its Pfaffian does not
+factorise into local terms (for $n=2$ one of the four torus Pfaffians is
+$2^8\cdot11\cdot17\cdot19\cdot311\cdot337$), so no closed form is expected.
+On the torus the count includes all four homology classes, of which one
+corresponds to spin configurations; this changes $\ln g$ by $O(1)$.
+
+\section{Dependence on the tiling}
+
+\subsection{General square--triangle tilings}
+
+For any tiling by $\Nt$ triangles and $N_\square$ squares,
+$\Nb=\tfrac32\Nt+2N_\square$ and therefore
+\begin{equation}
+E_0=-J\Bigl(\frac{\Nt}{2}+2N_\square\Bigr)+2JX,\qquad X=\Nf-\frac{\Nt}{2}\ge0 .
+\end{equation}
+The first term depends only on the composition; the \emph{excess} $X$ is a
+property of the arrangement of the tiles. $X=0$ if and only if every triangle
+cluster has a perfect matching through shared edges. This holds for the
+triangular lattice, for the $\sigma$ phase $3^2.4.3.4$ and for the phase
+$3^3.4^2$ (rows of triangles), and hence for any coexistence of them at any
+composition. An antiferromagnetic coupling therefore lifts the degeneracy of
+the square--triangle ensemble in favour of tilings with matchable clusters, and
+the ideal dodecagonal tiling, with $X=2V'$, i.e.\
+$2/(7+4\sqrt3)\simeq0.144$ per spin, is not among them: its energy lies
+$2JX/N\simeq0.287\,J$ per spin above the bound.
+
+\subsection{Dodecagonal decorations with arbitrary orientations}
+
+Keep the parent tiling fixed and let the orientation of the hexagon in the
+dodecagon of each parent vertex be a free variable $\tau_v\in\{0,1\}$ (the
+parity of its spokes); the majority rule is the choice $\tau_v=p_v$. All tilings
+obtained in this way are square--triangle tilings with the same numbers of
+tiles. Calling a bond major at $v$ if its parity equals $\tau_v$, the
+description of the clusters is unchanged: an $\M\M$ bond carries a ring pair,
+an $\M\m$ bond an edge single, a parent triangle with $m$ minor corners a gap
+cluster of $1+m$ triangles ($m=0,\dots,3$), and a side of a parent square with
+$j$ minor ends a star cluster of $1+j$ triangles.
+
+\begin{proposition}\label{prop:inv}
+For every choice of $\tau$,
+\begin{equation}
+c_1+c_4=2V',\qquad V'\le X(\tau) .
+\end{equation}
+\end{proposition}
+\begin{proof}
+At each corner of a parent square exactly one of the two sides is major, so the
+numbers $n_2$, $n_0$ of sides with two and with no major ends are equal, and
+the number of $\M\m$ sides is $4-2n_2$. A parent triangle with $m$ minor corners
+has $m(3-m)$ bonds of type $\M\m$, i.e.\ two for $m=1,2$ and none otherwise.
+Counting every $\M\m$ bond from its two tiles,
+$\#\M\m=t_1+t_2+2S'-\sum_\square n_2$. The isolated triangles are the edge
+singles, the gap singles ($t_0$) and the star singles ($\sum_\square n_2$), and
+the clusters of four are the $t_3$ 4-stars, so
+$c_1+c_4=t_0+t_1+t_2+t_3+2S'=T'+2S'=2V'$.
+For the bound, write $X=\tfrac12\sum_\square\deg_F+\#\{\text{triangles of degree
+}3\}$ for a $T$-join $F$. Every isolated triangle sends at least one link of
+$F$ into a square, and a 4-star either has its centre of degree $3$ or sends at
+least two such links. Hence $X\ge c_1/2+c_4\ge V'$.
+\end{proof}
+
+The number of defective objects is thus fixed at two per dodecagon by the
+decoration itself; the orientations only decide how cheaply they are resolved.
+For the majority rule no square touches two isolated triangles and every object
+costs a full unit, $X=2V'$ (Theorem~\ref{thm:main}). Savings require two
+isolated triangles on one square, which happens around parent triangles with
+$m=2$ and in parent squares whose four corners have equal $\tau$; both are
+excluded by the majority rule (Lemmas~\ref{lem:m} and~\ref{lem:sq}). They come
+together with additional triples, which must each give away a triangle, so the
+net gain is small.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+orientations $\tau$ & $X$ & $X/V'$\\
+\midrule
+majority rule (ideal tiling) & 362 & 2.000\\
+minority rule ($\tau=1-p$) & 362 & 2.000\\
+uniform, $\tau\equiv0$ / $\tau\equiv1$ & 379 / 362 & 2.094 / 2.000\\
+random (40 samples) & $348.7\pm2.3$ & $1.927\pm0.013$\\
+lowest found by annealing & $\le317$ & $\le1.75$\\
+lower bound of Proposition~\ref{prop:inv} & 181 & 1.000\\
+\bottomrule
+\end{tabular}
+\caption{Excess $X$ for different hexagon orientations on the parent
+approximant $\mathcal T_2$ ($V'=181$, $2521$ spins), from exact minimum-weight
+matching. The two uniform values differ because this small approximant is not
+twelvefold symmetric.}
+\label{tab:tau}
+\end{table}
+
+Table~\ref{tab:tau} shows that within the dodecagonal family $X$ varies by
+$10$--$15\%$ between the orientations examined, and that the ideal tiling sits
+at the upper end: its frustration cost is essentially that of the decoration.
+Compared with the gap to the matchable tilings ($X=0$) this dependence is weak.
+The annealed configuration (not proven optimal) is unrelated to the majority
+rule (it agrees with it on $77$ of $181$ vertices) and is dominated by exactly
+the local environments that the majority rule forbids: $134$ of the $194$
+parent triangles have $m=2$ (against $t_0=5$, $t_3=8$), and $35$ of the $84$
+parent squares have alternating $\tau$, for which all four sides carry star
+pairs and the square costs nothing. Lowering the magnetic energy thus drives
+the orientations away from the quasiperiodic rule.
+
+\subsection{Consequence for a coupled spin--tiling system}
+
+If the tiling can rearrange (as in the degenerate ground-state manifold of the
+square-shoulder model), the magnetic energy acts as a selection term
+$2JX$ on the tilings. The random-tiling entropy that stabilises the dodecagonal
+phase is about $0.12\,k_{\mathrm B}$ per vertex~[Widom; Kalugin], while the
+magnetic cost of the dodecagonal decoration is about $0.28\,J$ per vertex. The
+selection therefore becomes effective when $k_{\mathrm B}T$ falls below a scale
+of order $J$, where the spins are themselves correlated; below it the coupled
+system is expected to leave the dodecagonal random-tiling phase towards
+tilings with matchable triangle clusters. This is an order-of-magnitude
+argument; the spin entropy of the competing phases
+($0.135\,k_{\mathrm B}$ per spin here, $0.323$ in triangular domains, $0$ in the
+$\sigma$ phase) enters at the same order and must be included in a
+quantitative treatment.
+
+
+\end{document}
