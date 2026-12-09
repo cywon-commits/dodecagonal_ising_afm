@@ -26,7 +26,7 @@ gives $c_1+c_4=2V'$, twice the number of vertices of the parent tiling, so that
 the frustrated fraction of bonds is $2-\sqrt3$ and
 $E_0/(J\Nb)=-(2\sqrt3-3)$. The ground states are in bijection with the perfect
 matchings of a planar graph, which gives a residual entropy
-$s_0\simeq0.1354\,k_{\mathrm B}$ per spin.
+$s_0\simeq0.1354\,k_{\mathrm B}$ per spin. If the tiling can rearrange, the spin free energy destabilises the dodecagonal random-tiling phase below $k_{\mathrm B}T^*\simeq1.5J$ for antiferromagnetic coupling, but not for ferromagnetic coupling.
 \end{abstract}
 
 \section{Model and formulation}
@@ -650,21 +650,133 @@ of the squares alternate). We therefore have
 the upper value being numerical and for small approximants; whether the gap is
 closed by a better bound or by larger-scale order in $\tau$ is open.
 
-\subsection{Consequence for a coupled spin--tiling system}
+\section{Finite temperature: the tiling free energy induced by the spins}
+\label{sec:finiteT}
 
-If the tiling can rearrange (as in the degenerate ground-state manifold of the
-square-shoulder model), the magnetic energy acts as a selection term
-$2JX$ on the tilings. The random-tiling entropy that stabilises the dodecagonal
-phase is about $0.12\,k_{\mathrm B}$ per vertex~[Widom; Kalugin], while the
-magnetic cost of the dodecagonal decoration is about $0.28\,J$ per vertex. The
-selection therefore becomes effective when $k_{\mathrm B}T$ falls below a scale
-of order $J$, where the spins are themselves correlated; below it the coupled
-system is expected to leave the dodecagonal random-tiling phase towards
-tilings with matchable triangle clusters. This is an order-of-magnitude
-argument; the spin entropy of the competing phases
-($0.135\,k_{\mathrm B}$ per spin here, $0.323$ in triangular domains, $0$ in the
-$\sigma$ phase) enters at the same order and must be included in a
-quantitative treatment.
+If the tiling can rearrange (as within the degenerate ground-state manifold of
+the square-shoulder model), tracing out the spins on a given tiling
+$\mathcal T$ defines an effective tiling free energy
+$F_{\rm spin}(\mathcal T,T)=-k_{\mathrm B}T\ln Z(\mathcal T)$, which competes
+with the configurational entropy of the tilings. We write $K=J/k_{\mathrm B}T$
+and $\psi=\ln Z/N$ per vertex.
 
+\subsection{High-temperature expansion}
+
+With $v=\mp\tanh K$ for antiferromagnetic (ferromagnetic) coupling,
+\begin{equation}
+\ln Z=N\ln2+\Nb\ln\cosh K+\sum_{k\ge3}a_kv^k ,
+\end{equation}
+where the leading $a_k$ count the cycles of length $k$. In a square--triangle
+tiling the cycles of length three are the triangles, those of length four are
+the squares and the rhombi made of two triangles sharing an edge, and those of
+length five are the pairs triangle--square sharing an edge and the trapezoids
+made of three triangles in a row:
+\begin{equation}
+a_3=\Nt,\qquad a_4=N_\square+N_{tt},\qquad a_5=N_{ts}+P_3 .
+\end{equation}
+Here $N_{tt}$, $N_{ts}$, $N_{ss}$ are the numbers of edges shared by two
+triangles, a triangle and a square, two squares, and
+$P_3=\sum_t\binom{d_t}{2}$ with $d_t$ the number of triangles adjacent to
+triangle $t$. Edge counting gives $N_{ts}=3\Nt-2N_{tt}=4N_\square-2N_{ss}$,
+hence
+\begin{equation}
+N_{tt}=\tfrac12(3\Nt-4N_\square)+N_{ss},\qquad
+N_{ts}+P_3=3\Nt-N_{12},
+\end{equation}
+where $N_{12}=\sum_t d_t(3-d_t)/2$ is the number of triangles with one or two
+triangular neighbours. At fixed composition the dependence on the tiling is
+therefore
+\begin{equation}\label{eq:highT}
+\ln Z=\text{const}+N_{ss}\tanh^4\!K\ \pm\ N_{12}\tanh^5\!K+O(\tanh^6\!K),
+\end{equation}
+with the upper sign for antiferromagnetic coupling. The leading term is
+independent of the sign of $J$ and rewards contacts between squares (equivalently
+between triangles), i.e.\ demixing of the two tiles; the next term distinguishes
+the signs: antiferromagnetic coupling rewards triangles that sit at a
+square--triangle interface, ferromagnetic coupling penalises them.
+Table~\ref{tab:counts} lists the two numbers. The ideal dodecagonal tiling has
+almost no contacts between squares, $N_{ss}/\Nt=(2\sqrt3-3)/16$ (in the
+inflation, $N_{ss}$ equals the number of $\m\m$ bonds of the parent), and
+$N_{12}/\Nt=\sqrt3/2$. Equation~(\ref{eq:highT}) was checked against the exact
+$\ln Z$ of an approximant.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccc}
+\toprule
+tiling & $N_{tt}/\Nt$ & $N_{ss}/N_\square$ & $N_{12}/\Nt$\\
+\midrule
+triangular lattice & $3/2$ & -- & 0\\
+square lattice & -- & 2 & --\\
+$\sigma$ phase $3^2.4.3.4$ & $1/2$ & 0 & 1\\
+$3^3.4^2$ & 1 & 1 & 1\\
+ideal dodecagonal & $\tfrac{21}{16}-\tfrac38\sqrt3\simeq0.663$ & $\tfrac{2-\sqrt3}{4}\simeq0.067$ & $\tfrac{\sqrt3}{2}$\\
+\bottomrule
+\end{tabular}
+\caption{Local counts entering the high-temperature expansion.}
+\label{tab:counts}
+\end{table}
+
+\subsection{Exact free energies}
+
+For a periodic approximant $\ln Z$ is obtained exactly at any temperature from
+the four Kac--Ward determinants of the torus. The implementation reproduces
+brute-force enumeration on small tori, the Onsager and Houtappel free energies
+of the square and triangular lattices, the series~(\ref{eq:highT}), and at low
+temperature the values of Secs.~4 and~5:
+$\psi-K(\Nb-2\Nf)/N\to0.137$ at $K=3$ for $n=3$, against
+$s_0=0.1357$ from the count of perfect matchings.
+
+We compare, at the dodecagonal composition $\Nt/N_\square=4/\sqrt3$, the ideal
+tiling with two demixed states whose configurational entropy vanishes:
+coexistence of the triangular and square lattices (vertex fractions $0.536$ and
+$0.464$), and coexistence of the $\sigma$ phase with the triangular lattice
+($0.928$ and $0.072$). Figure~\ref{fig:stab} shows
+$\Delta\psi=\psi_{\rm competitor}-\psi_{\rm ideal}$. For antiferromagnetic
+coupling $\Delta\psi$ grows without bound on cooling, with slope
+$(E_{\rm ideal}-E_{\rm comp})/NJ=2X/N\simeq0.287$ at low temperature, and it is
+already large near $k_{\mathrm B}T\sim J$ because the square lattice orders
+($k_{\mathrm B}T_{\mathrm N}=2.27J$) while the dodecagonal tiling cannot. For
+ferromagnetic coupling all tilings of a given composition have the same ground
+energy and $\Delta\psi$ stays below $0.03$ at all temperatures.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_stability.pdf}
+\caption{Spin free-energy advantage per vertex, in units of $k_{\mathrm B}T$, of
+demixed states over the ideal dodecagonal tiling at the same composition
+(exact, approximant with $2521$ spins; square and triangular lattices from the
+closed forms). The horizontal line is the random-tiling entropy of the
+dodecagonal phase. Dotted: leading term of Eq.~(\ref{eq:highT}).}
+\label{fig:stab}
+\end{figure}
+
+\subsection{Stability of the dodecagonal phase}
+
+The dodecagonal random-tiling phase has a configurational entropy of about
+$0.12\,k_{\mathrm B}$ per vertex~[Widom; Kalugin]. Taking the ideal tiling as
+representative of the spin free energy of that phase, it is unstable against
+demixing when $\Delta\psi>0.12$:
+\begin{equation}
+k_{\mathrm B}T^*\simeq1.5\,J\quad\text{(triangular + square)},\qquad
+k_{\mathrm B}T\simeq1.0\,J\quad(\sigma\text{ + triangular}).
+\end{equation}
+The leading term of Eq.~(\ref{eq:highT}) alone gives $1.65J$. Hence an
+antiferromagnetic coupling between particles that are free to rearrange
+destroys the dodecagonal phase below a temperature of order $J$, in favour of
+coexisting triangular and N\'eel-ordered square domains, whereas a
+ferromagnetic coupling of the same strength leaves it stable at all
+temperatures. At $T\to0$ all demixed states have the energy
+$-J(\Nt/2+2N_\square)$ and the triangular--square coexistence is selected by its
+residual entropy ($0.323\times0.536=0.173$ per vertex, against $0.023$ for
+$\sigma$ + triangular).
+
+Three approximations enter this estimate: the spin free energy of the random
+tilings is replaced by that of the ideal tiling (the ensemble can lower its
+free energy by reweighting towards tilings with more contacts between squares,
+which smears the instability into a gradual change of the ensemble); interface
+free energies of the demixed state are neglected; and the configurational
+entropy is taken at its maximum value. The scale $T^*\sim J$ and the contrast
+between the two signs of the coupling do not depend on these.
 
 \end{document}

@@ -14,6 +14,10 @@ residual entropy, and dependence on the tiling.
   excess `X = N_f - N_tri/2` obeys `X >= (3/2) V_{n-1}`; the ideal (majority-rule) tiling has `X = 2 V_{n-1}`,
   the lowest value found numerically is about `1.75 V_{n-1}`; see `paper/`, Sec. 6.
 
+- Finite temperature (tiling free to rearrange): the spin free energy favours demixing into triangular + square
+  domains; with the random-tiling entropy 0.12 k_B per vertex the dodecagonal phase is unstable below
+  `k_B T* = 1.5 J` for antiferromagnetic coupling and stable at all temperatures for ferromagnetic coupling.
+
 ## Layout
 
 - `paper/` – LaTeX draft (`ising_dodecagonal_groundstate.tex`) and figures.
@@ -36,6 +40,8 @@ residual entropy, and dependence on the tiling.
 | `anneal.py`, `anneal2.py` | simulated annealing of the exact X (`anneal_cont_22.json`: best orientation found, X = 316 at V' = 181) |
 | `oddgraph.py` | odd-cluster matching estimate versus exact X |
 | `csp.py`, `csp_eval.py` | search for orientations with prescribed local environments (frustration of the local rules) |
+| `kw.py` | exact Ising free energy on periodic tilings (Kac-Ward determinants on the torus), tiling constructors, local counts |
+| `ftemp.py`, `tstar.py`, `ferro.py`, `fig_ftemp.py` | free-energy curves, stability temperature T*, ferromagnetic comparison, figure |
 | `enum_small.py` | exhaustive minimum of X over all orientations on the 13-vertex parent |
 
 ## Requirements
