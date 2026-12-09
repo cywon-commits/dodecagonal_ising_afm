@@ -779,4 +779,91 @@ free energies of the demixed state are neglected; and the configurational
 entropy is taken at its maximum value. The scale $T^*\sim J$ and the contrast
 between the two signs of the coupling do not depend on these.
 
+\section{Triangle--rhombus tilings of the square-shoulder model}
+\label{sec:tr}
+
+The degenerate ground states of the hard-core square-shoulder model at
+$\lambda^*=2\cos15^\circ$ are tilings by equilateral triangles of side
+$\lambda^*$ and $30^\circ$ rhombi, not square--triangle tilings; the
+twelvefold state has $N_A/N_R=2/\sqrt3$ triangles per rhombus. Particles then
+have neighbours at two distances: the tile edges ($\lambda^*$) and the short
+diagonals of the rhombi (core contacts, distance $1$). We therefore consider
+\begin{equation}
+H=J_\lambda\sum_{\text{edges}}s_is_j+J_1\sum_{\text{diagonals}}s_is_j ,\qquad
+r=|J_1|/|J_\lambda| ,
+\end{equation}
+with both signs of each coupling. With the diagonals the graph is a planar
+triangulation with faces $A$ (three edges) and $B$ (two edges and a diagonal,
+two per rhombus). An $A$ face is frustrated if $J_\lambda>0$, a $B$ face if
+$J_1>0$, and the ground state is a minimum-weight $T$-join with weights
+$|J_\lambda|$, $|J_1|$; at finite temperature the Kac--Ward method applies
+unchanged. Pairs at distance $\lambda^*$ that are not tile edges (about $0.4$
+per particle in random tilings) are not coupled here; including them makes the
+graph non-planar.
+
+Tilings were taken from the square-shoulder project: a second-order
+approximant ($1590$ particles) and eight uniform random-tiling samples obtained
+from it by hexagon flips. The reference is the demixed state of the same
+composition, the triangular lattice ($e_A$) coexisting with the thin-rhombus
+lattice ($e_B$, an anisotropic triangular lattice), with vertex fractions
+$0.366$ and $0.634$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llcc}
+\toprule
+signs & range of $r$ & $\Delta e/|J_\lambda|$ (random tiling $-$ demixed) & selection at $T=0$\\
+\midrule
+AF$_\lambda$, $J_1=0$ & -- & $0.232$ & yes\\
+AF$_\lambda$, AF$_1$ & $r<1$ & $0.199$, $0.159$, $0.083$ at $r=\tfrac14,\tfrac12,\tfrac34$ & yes\\
+AF$_\lambda$, AF$_1$ & $r\ge1$ & $0$ (approximant), $<10^{-3}$ (random) & no\\
+AF$_\lambda$, FM$_1$ & all & $0.25$--$0.32$ & yes\\
+FM$_\lambda$, AF$_1$ & $r\le1$ & $0$ & no\\
+FM$_\lambda$, AF$_1$ & $r>1$ & $0.31$, $0.47$, $0.52$, $0.54$ at $r=1.25,1.5,2,3$ & yes\\
+FM$_\lambda$, FM$_1$ & all & $0$ & no\\
+\bottomrule
+\end{tabular}
+\caption{Ground-state energy per particle of the triangle--rhombus random
+tiling relative to the demixed state (mean of eight samples; standard deviations
+below $0.01$). The row-stacked crystal of the same tiles is degenerate with the
+demixed state in all cases.}
+\label{tab:tr}
+\end{table}
+
+Table~\ref{tab:tr} has a simple reading. The energy depends on the composition
+only whenever the frustration can be placed entirely on one kind of bond: for
+AF$_\lambda$, AF$_1$ with $r\ge1$ every face carries exactly one frustrated edge
+and no diagonal is frustrated (a perfect matching of the faces through edges),
+so the strongly coupled core-contact pairs are always antiparallel; for
+FM$_\lambda$, AF$_1$ with $r\le1$ all diagonals are frustrated and the state is
+ferromagnetic. In the other cases the cheapest bonds cannot absorb all the
+frustration, the remaining frustrated faces must be paired through the tiling
+as in Secs.~3--4, and the random tiling pays about a quarter of $|J_\lambda|$
+per particle.
+
+The configurational entropy of these tilings is much larger than for
+square--triangle tilings: filling the dodecagons of the $3.12.12$ arrangement
+independently gives $s_{\rm conf}\ge\ln4421/19=0.442$ per particle.
+Figure~\ref{fig:trstab} shows the exact spin free-energy advantage of the
+demixed state. Where the ground state selects, the random tiling becomes
+unstable only below
+$k_{\mathrm B}T^*\simeq0.65$, $0.42$, $0.85$, $1.06\,|J_\lambda|$ for
+($J_1=0$), (AF, AF, $r=\tfrac12$), (AF$_\lambda$, FM$_1$, $r=1$),
+(FM$_\lambda$, AF$_1$, $r=2$); these are upper bounds since the entropy is a
+lower bound. For AF$_\lambda$, AF$_1$ with $r\ge1$ the advantage saturates at
+$0.04$--$0.06$, an order of magnitude below the entropy: if the core contacts
+carry the stronger antiferromagnetic coupling, as expected for an interaction
+that decays with distance, the twelvefold random tiling of the square-shoulder
+model is stable against the magnetic coupling at all temperatures.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_tr_stability.pdf}
+\caption{Triangle--rhombus tilings: spin free-energy advantage per particle of
+the demixed state (triangular + thin-rhombus lattice) over the random tiling
+(exact, mean of two samples with $1590$ particles). Horizontal line: lower
+bound on the configurational entropy.}
+\label{fig:trstab}
+\end{figure}
+
 \end{document}
