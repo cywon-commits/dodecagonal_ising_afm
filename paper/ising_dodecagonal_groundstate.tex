@@ -1,35 +1,89 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[numbers,sort&compress]{natbib}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}{Proposition}
-\theoremstyle{remark}
-\newtheorem{remark}{Remark}
 \newcommand{\M}{\mathrm{M}}
 \newcommand{\m}{\mathrm{m}}
 \newcommand{\Nf}{N_{\mathrm f}}
 \newcommand{\Nt}{N_{\triangle}}
 \newcommand{\Nb}{N_{\mathrm b}}
-\title{Ground state of the Ising antiferromagnet on the dodecagonal square--triangle tiling}
-\author{(draft section)}
-\date{}
+\title{Ising antiferromagnets on dodecagonal tilings: exact frustration cost, tiling selection, and protection by a second length scale}
+\author{Changyeon Won\\ \small Department of Physics, Kyung Hee University, Seoul, Republic of Korea}
+\date{Draft}
 \begin{document}
 \maketitle
 
 \begin{abstract}
-For the nearest-neighbour Ising antiferromagnet on the ideal twelvefold
-square--triangle tiling we determine the ground-state energy exactly.
-The number of frustrated bonds is $\Nf=\Nt/2+c_1+c_4$, where $c_1$ and $c_4$
-count the isolated triangles and the four-triangle clusters; the inflation rule
-gives $c_1+c_4=2V'$, twice the number of vertices of the parent tiling, so that
-the frustrated fraction of bonds is $2-\sqrt3$ and
-$E_0/(J\Nb)=-(2\sqrt3-3)$. The ground states are in bijection with the perfect
-matchings of a planar graph, which gives a residual entropy
-$s_0\simeq0.1354\,k_{\mathrm B}$ per spin. If the tiling can rearrange, the spin free energy destabilises the dodecagonal random-tiling phase below $k_{\mathrm B}T^*\simeq1.5J$ for antiferromagnetic coupling, but not for ferromagnetic coupling.
+Dodecagonal quasicrystals are tilings whose stability rests on configurational
+entropy. We ask what happens when the particles carry Ising spins with
+antiferromagnetic coupling, which is frustrated on every triangle. (i) For the
+ideal square--triangle tiling we obtain the ground state exactly: the number of
+frustrated bonds is $\Nf=\Nt/2+2V'$, half the number of triangles plus twice
+the number of vertices of the parent tiling in the inflation, so that a fraction
+$2-\sqrt3$ of the bonds is frustrated and $E_0/(J\Nb)=-(2\sqrt3-3)$; the ground
+states are the perfect matchings of a planar graph, with residual entropy
+$s_0\simeq0.1354\,k_{\mathrm B}$ per spin. (ii) The excess $2V'$ is a property
+of the dodecagonal decoration: for any orientation of its hexagons it is at
+least $\tfrac32V'$, whereas demixed tilings have none. (iii) If the tiling can
+rearrange, exact free energies show that this cost destabilises the dodecagonal
+random-tiling phase below $k_{\mathrm B}T^*\simeq1.5J$ for antiferromagnetic
+coupling, but never for ferromagnetic coupling. (iv) In the triangle--rhombus
+tilings of the hard-core square-shoulder model, which have a second, shorter
+neighbour distance, a coupling $J_1$ on the short bonds removes the
+instability continuously as $J_1$ approaches the edge coupling $J_\lambda$; for
+$J_1>J_\lambda$ the energy no longer depends on the tiling and the spins form a
+correlated, disordered state of short rigid chains.
 \end{abstract}
 
-\section{Model and formulation}
+\section{Introduction}
+
+Dodecagonal quasicrystals are the most common quasicrystals of soft and
+mesoscopic matter. In the simplest description the particles sit on the
+vertices of a tiling by squares and equilateral
+triangles~\cite{stampfli1986,oxborrow1993,imperor2021}; such tilings occur in
+binary nanocrystal superlattices~\cite{talapin2009}, and related two-tile
+mosaics arise for particles with a hard core and a repulsive
+shoulder~\cite{dotera2014}. A large family of tilings of the same composition
+is degenerate or nearly so, and the twelvefold phase is a \emph{random tiling}
+stabilised by its configurational entropy, which is known exactly for the
+square--triangle ensemble~\cite{kawamura1991,widom1993,kalugin1994}.
+Any additional degree of freedom whose energy distinguishes between the
+tilings therefore acts directly on the stability of the phase.
+
+Magnetic moments are such a degree of freedom. Spin models on quasiperiodic
+tilings have mostly been studied on the Penrose and Ammann--Beenker tilings,
+which are bipartite, so that a nearest-neighbour antiferromagnet orders in a
+two-sublattice pattern and frustration has to be introduced through
+longer-range or oscillating
+couplings~\cite{vedmedenko2004,thiem2015,stripe2025,family2025}; frustration
+of geometric origin has been observed in artificial spin ices on quasiperiodic
+patterns~\cite{shi2018}, and long-range antiferromagnetic order has recently
+been found in an icosahedral quasicrystal~\cite{tamura2025}. Square--triangle
+tilings are different: they are not bipartite, every triangle frustrates a
+nearest-neighbour antiferromagnet, and how the triangles are arranged decides
+how much of this frustration can be shared. To our knowledge no exact results
+exist for this case, and the feedback of the frustration on the tiling has not
+been considered.
+
+This paper addresses both questions for Ising spins. Section~\ref{sec:model}
+formulates the ground-state problem as a minimum $T$-join and separates the
+energy into a part fixed by the composition and an \emph{excess} that depends
+on the arrangement of the tiles. Section~\ref{sec:ideal} solves the ideal
+dodecagonal tiling exactly, giving the energy and the residual entropy.
+Section~\ref{sec:orient} shows that the excess is a property of the dodecagonal
+decoration, bounds it for all orientations of the decoration, and identifies
+the frustrated effective model that governs them. Section~\ref{sec:finiteT}
+turns to finite temperature and to tilings that can rearrange: the spin free
+energy induces a tiling free energy, which we compute exactly and compare with
+the random-tiling entropy. Section~\ref{sec:tr} applies the same methods to the
+triangle--rhombus tilings of the hard-core square-shoulder model, where a
+second neighbour distance introduces a second coupling and changes the
+conclusion. Proofs and numerical checks are collected in the appendices.
+
+\section{Model and formulation}\label{sec:model}
 
 Spins $s_i=\pm1$ sit on the vertices of a tiling of the plane by unit squares
 and unit equilateral triangles, with $H=J\sum_{\langle ij\rangle}s_is_j$,
@@ -42,7 +96,7 @@ Around a triangle the number of frustrated bonds is odd, around a square it is
 even. Passing to the dual graph (one node per tile, one link per bond), a set
 $F$ of bonds is the frustrated set of a spin configuration exactly when every
 triangle has odd and every square has even degree in $F$: $F$ is a
-\emph{$T$-join} with $T$ the set of triangles. (On a torus two further parity
+\emph{$T$-join} with $T$ the set of triangles~\cite{toulouse1977,bieche1980,barahona1982,edmonds1973}. (On a torus two further parity
 conditions on non-contractible loops apply; they do not affect densities.)
 Hence
 \begin{equation}
@@ -51,7 +105,25 @@ Hence
 with equality only if the triangles can be perfectly matched through shared
 edges. We call a maximal edge-connected set of triangles a \emph{cluster}.
 
-\section{Inflation rule and parities}
+For any tiling by $\Nt$ triangles and $N_\square$ squares,
+$\Nb=\tfrac32\Nt+2N_\square$ and therefore
+\begin{equation}
+E_0=-J\Bigl(\frac{\Nt}{2}+2N_\square\Bigr)+2JX,\qquad X=\Nf-\frac{\Nt}{2}\ge0 .
+\end{equation}
+The first term depends only on the composition; the \emph{excess} $X$ is a
+property of the arrangement of the tiles. $X=0$ if and only if every triangle
+cluster has a perfect matching through shared edges. This holds for the
+triangular lattice, for the $\sigma$ phase $3^2.4.3.4$ and for the phase
+$3^3.4^2$ (rows of triangles), and hence for any coexistence of them at any
+composition. An antiferromagnetic coupling therefore lifts the degeneracy of
+the square--triangle ensemble in favour of tilings with matchable clusters, and
+the ideal dodecagonal tiling, with $X=2V'$ (Sec.~\ref{sec:ideal}), i.e.\
+$2/(7+4\sqrt3)\simeq0.144$ per spin, is not among them: its energy lies
+$2JX/N\simeq0.287\,J$ per spin above the bound.
+
+\section{The ideal dodecagonal tiling}\label{sec:ideal}
+
+\subsection{Inflation and parities}\label{sec:inflation}
 
 Let $\omega=e^{i\pi/6}$. Bond directions are labelled by $k\in\mathbb Z_{12}$
 (direction $\omega^k$), and the \emph{parity} of a bond is $k \bmod 2$. The
@@ -71,8 +143,8 @@ corners $v$ with $p_v\neq q(\Delta)$, i.e.\ the number of corners at which
 $\Delta$ is the lone triangle.
 
 \paragraph{Inflation.} With $s=2+\sqrt3$, the tiling $\mathcal T_n$ is obtained
-from $\mathcal T'=\mathcal T_{n-1}$ as follows (Stampfli inflation with the
-majority rule). Every vertex $v$ of $\mathcal T'$ is mapped to $c_v=s\,v$ and
+from $\mathcal T'=\mathcal T_{n-1}$ as follows (Stampfli inflation~\cite{stampfli1986} with the
+majority rule~\cite{sadoc2017}). Every vertex $v$ of $\mathcal T'$ is mapped to $c_v=s\,v$ and
 decorated by a dodecagon: the centre $c_v$, six \emph{hexagon vertices}
 $h_k=c_v+\omega^k$ with $k\equiv p_v \pmod 2$, and twelve \emph{ring vertices}
 $r_k=c_v+\omega^k+\omega^{k+1}$. Dodecagons of neighbouring vertices share an
@@ -90,7 +162,6 @@ bond $(v,u)$; the gap triangle if $k$ bisects a triangle corner $(d,d+2)$ at
 $v$; and a star triangle if $k\in\{d+1,d+2\}$ lies in a square corner $(d,d+3)$
 (the star triangle on the side adjacent to $k$).
 
-
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.62\textwidth]{figures/fig_inflation.pdf}
@@ -101,6 +172,642 @@ parity of the parent bonds. Parent triangles contribute a gap triangle, parent
 squares an inner square with four star triangles.}
 \label{fig:inflation}
 \end{figure}
+
+The structure of the inflated tiling is controlled by a few facts, proved by
+induction in Appendix~\ref{app:lemmas}: (i) the inflated tiling again contains
+only vertices of types $A$, $B$, $C$, with parities and lone triangles
+determined by the parent (Lemma~\ref{lem:vert}); (ii) every triangle has
+$m\in\{0,1,3\}$, never $m=2$ (Lemma~\ref{lem:m}); (iii) every square has exactly
+one $\M\M$ side, one $\m\m$ side and two $\M\m$ sides (Lemma~\ref{lem:sq}); and
+(iv) the number of triangles with $m=1$ equals the number of squares
+(Lemma~\ref{lem:count}).
+
+\subsection{Triangle clusters}\label{sec:clusters}
+
+From the description of the inflated tiling, a ring triangle touches two ring
+squares and, across its base, one outside tile; a gap triangle touches three
+dodecagons; a star triangle touches the inner square and two dodecagons. Using
+Lemma~\ref{lem:vert} to decide whether the tile across a boundary edge is a
+ring triangle or a ring square, one finds (primes refer to the parent tiling):
+
+\begin{proposition}\label{prop:clusters}
+The clusters of $\mathcal T_n$ ($n\ge1$) are
+\begin{itemize}\itemsep0pt
+\item the central hexagon of every dodecagon (size 6; $V'$ of them);
+\item on every $\M\M$ parent bond the two facing ring triangles (\emph{ring pair});
+\item on every $\M\m$ parent bond the ring triangle of the major end, isolated
+(\emph{edge single});
+\item in a parent triangle with $m'=0,1,3$: the gap triangle alone (\emph{gap
+single}), with one ring triangle (\emph{gap pair}), or with three ring triangles
+attached to it (\emph{4-star});
+\item in a parent square: on the $\M\M$ side the star triangle alone (\emph{star
+single}), on each $\M\m$ side the star triangle with the ring triangle of the
+minor end (\emph{star pair}), on the $\m\m$ side the star triangle between two
+ring triangles (\emph{triple}).
+\end{itemize}
+Hence cluster sizes are $1,2,3,4,6$, with
+\begin{equation}
+c_6=V',\qquad c_4=t_3',\qquad c_3=S',\qquad c_1=2S'+S'+t_0' ,
+\end{equation}
+and, by Lemma~\ref{lem:count},
+\begin{equation}\label{eq:2V}
+c_1+c_4=3S'+t_0'+t_3'=T'+2S'=2V'.
+\end{equation}
+\end{proposition}
+
+Since triangles with $m=3$ are exactly the isolated ones (Lemma~\ref{lem:m}),
+$c_4=c_1'$ and $c_1=2V'-c_1'$. With $N_\triangle=4sV'$ in the limit this gives
+the fractions of triangles in clusters of each size,
+\begin{equation}
+f_1=\tfrac18,\quad
+f_2=\tfrac{27}{8}-\tfrac74\sqrt3,\quad
+f_3=\tfrac{21\sqrt3-36}{4},\quad
+f_4=\tfrac{7-4\sqrt3}{2},\quad
+f_6=\tfrac32(2-\sqrt3),
+\end{equation}
+i.e.\ $12.5\%$, $34.4\%$, $9.3\%$, $3.6\%$ and $40.2\%$.
+
+\subsection{Ground-state energy}\label{sec:gs}
+
+\begin{theorem}\label{thm:main}
+For every $n\ge1$ the minimal number of frustrated bonds on $\mathcal T_n$ is
+\begin{equation}
+\Nf=\frac{\Nt}{2}+c_1+c_4=\frac{\Nt}{2}+2V_{n-1}.
+\end{equation}
+In the limit $n\to\infty$,
+\begin{equation}
+\frac{\Nf}{\Nt}=\frac{3-\sqrt3}{2},\qquad
+\frac{\Nf}{\Nb}=2-\sqrt3,\qquad
+\frac{E_0}{J\Nb}=-(2\sqrt3-3)\simeq-0.4641 .
+\end{equation}
+\end{theorem}
+For comparison $E_0/(J\Nb)=-1/3$ on the triangular lattice and $-3/5$ on the
+$\sigma$ phase $3^2.4.3.4$ (the Shastry--Sutherland lattice~\cite{shastry1981}), where all
+triangles pair up.
+
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/fig_clusters_groundstate.pdf}
+\caption{Triangle clusters of the ideal tiling, coloured by size, and the
+frustrated bonds (thick) of the ground state produced by the construction of
+Appendix~\ref{sec:upper}. Triangles are paired through a shared frustrated bond;
+each isolated triangle is paired across one square (two frustrated bonds on
+that square); in a 4-star the central triangle is frustrated on all three bonds.}
+\label{fig:gs}
+\end{figure}
+
+The proof has two parts. The lower bound (Appendix~\ref{app:lower}) is a
+fractional packing of $T$-cuts: every triangle contributes one half, and every
+isolated triangle and every 4-star contributes one further unit, because in the
+ideal tiling no square touches two isolated triangles, so that none of these
+objects can share the cost of its frustration with another. The upper bound
+(Appendix~\ref{sec:upper}) is an explicit local construction in which every
+isolated triangle is paired with a triangle of a neighbouring cluster across
+one square, at the cost of one extra frustrated bond (Fig.~\ref{fig:gs}).
+Equation~(\ref{eq:2V}) then gives the excess $X=2V'$: two units of frustration
+per dodecagon.
+
+\subsection{Residual entropy}\label{sec:entropy}
+
+Because the lower bound is tight, complementary slackness characterises the
+ground states: a $T$-join is minimal if and only if every triangle outside the
+4-stars has degree one, every 4-star centre has degree three, and every single
+is joined through exactly one of its squares to exactly one further triangle.
+Ground states are therefore the perfect matchings of the planar graph $G'$
+whose nodes are the triangles (4-stars removed) and whose links are shared
+edges and the connections ``single--square--triangle''. We counted them with the
+Kasteleyn--Pfaffian method~\cite{kasteleyn1961,fisher1966}.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & spins $N$ & $\ln g$ & $\ln g/N$\\
+\midrule
+2 & 181 & 25.28 & 0.13967\\
+3 & 2\,521 & 342.03 & 0.13567\\
+4 & 35\,113 & 4\,754.86 & 0.13542\\
+5 & 489\,061 & 66\,219.06 & 0.13540\\
+\bottomrule
+\end{tabular}
+\end{center}
+The residual entropy is $s_0\simeq0.1354\,k_{\mathrm B}$ per spin
+($0.1263$ per triangle), about $42\%$ of the triangular-lattice value $0.3231$~\cite{wannier1950}.
+The two matchings of each untouched hexagon alone would give
+$\ln2/(7+4\sqrt3)\simeq0.050$; the rest comes from the choice of partner of the
+singles. $G'$ is connected apart from the 4-stars and its Pfaffian does not
+factorise into local terms (for $n=2$ one of the four torus Pfaffians is
+$2^8\cdot11\cdot17\cdot19\cdot311\cdot337$), so no closed form is expected.
+On the torus the count includes all four homology classes, of which one
+corresponds to spin configurations; this changes $\ln g$ by $O(1)$.
+
+\section{Other orientations of the decoration}\label{sec:orient}
+
+Is the excess $X=2V'$ special to the quasiperiodic rule, or a property of the
+dodecagonal decoration as such? To answer this we free the orientations of the
+hexagons.
+
+\subsection{Invariance of the number of defects}
+
+Keep the parent tiling fixed and let the orientation of the hexagon in the
+dodecagon of each parent vertex be a free variable $\tau_v\in\{0,1\}$ (the
+parity of its spokes); the majority rule is the choice $\tau_v=p_v$. All tilings
+obtained in this way are square--triangle tilings with the same numbers of
+tiles. Calling a bond major at $v$ if its parity equals $\tau_v$, the
+description of the clusters is unchanged: an $\M\M$ bond carries a ring pair,
+an $\M\m$ bond an edge single, a parent triangle with $m$ minor corners a gap
+cluster of $1+m$ triangles ($m=0,\dots,3$), and a side of a parent square with
+$j$ minor ends a star cluster of $1+j$ triangles.
+
+\begin{proposition}\label{prop:inv}
+For every choice of $\tau$,
+\begin{equation}
+c_1+c_4=2V',\qquad V'\le X(\tau) .
+\end{equation}
+\end{proposition}
+\begin{proof}
+At each corner of a parent square exactly one of the two sides is major, so the
+numbers $n_2$, $n_0$ of sides with two and with no major ends are equal, and
+the number of $\M\m$ sides is $4-2n_2$. A parent triangle with $m$ minor corners
+has $m(3-m)$ bonds of type $\M\m$, i.e.\ two for $m=1,2$ and none otherwise.
+Counting every $\M\m$ bond from its two tiles,
+$\#\M\m=t_1+t_2+2S'-\sum_\square n_2$. The isolated triangles are the edge
+singles, the gap singles ($t_0$) and the star singles ($\sum_\square n_2$), and
+the clusters of four are the $t_3$ 4-stars, so
+$c_1+c_4=t_0+t_1+t_2+t_3+2S'=T'+2S'=2V'$.
+For the bound, write $X=\tfrac12\sum_\square\deg_F+\#\{\text{triangles of degree
+}3\}$ for a $T$-join $F$. Every isolated triangle sends at least one link of
+$F$ into a square, and a 4-star either has its centre of degree $3$ or sends at
+least two such links. Hence $X\ge c_1/2+c_4\ge V'$.
+\end{proof}
+
+The number of defective objects is thus fixed at two per dodecagon by the
+decoration itself; the orientations only decide how cheaply they are resolved.
+For the majority rule no square touches two isolated triangles and every object
+costs a full unit, $X=2V'$ (Theorem~\ref{thm:main}). Savings require two
+isolated triangles on one square, which happens around parent triangles with
+$m=2$ and in parent squares whose four corners have equal $\tau$; both are
+excluded by the majority rule (Lemmas~\ref{lem:m} and~\ref{lem:sq}). They come
+together with additional triples, which must each give away a triangle, so the
+net gain is small.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+orientations $\tau$ & $X$ & $X/V'$\\
+\midrule
+majority rule (ideal tiling) & 362 & 2.000\\
+minority rule ($\tau=1-p$) & 362 & 2.000\\
+uniform, $\tau\equiv0$ / $\tau\equiv1$ & 379 / 362 & 2.094 / 2.000\\
+random (40 samples) & $348.7\pm2.3$ & $1.927\pm0.013$\\
+lowest found by annealing & $316$ & $1.746$\\
+lower bound of Theorem~\ref{thm:32} & 271.5 & 1.500\\
+\bottomrule
+\end{tabular}
+\caption{Excess $X$ for different hexagon orientations on the parent
+approximant $\mathcal T_2$ ($V'=181$, $2521$ spins), from exact minimum-weight
+matching. The two uniform values differ because this small approximant is not
+twelvefold symmetric.}
+\label{tab:tau}
+\end{table}
+
+Table~\ref{tab:tau} shows that within the dodecagonal family $X$ varies by
+$10$--$15\%$ between the orientations examined (see Sec.~\ref{sec:odd} for the origin of the savings), and that the ideal tiling sits
+at the upper end: its frustration cost is essentially that of the decoration.
+Compared with the gap to the matchable tilings ($X=0$) this dependence is weak.
+
+\subsection{Odd clusters and a sharper bound}\label{sec:odd}
+
+Write $X=\tfrac12L+D$ for a $T$-join $F$, where $L$ counts the ends of links of
+$F$ on squares and $D$ the triangles of degree three. For arbitrary $\tau$ the
+clusters of odd size are the $c_1=2V'-t_3$ isolated triangles (edge singles on
+$\M\m$ bonds, gap singles of triangles with $m=0$, star singles on square sides
+with two major ends) and the $c_3=t_2+n_2$ \emph{triples} (gap triples of
+triangles with $m=2$, star triples on the $n_2$ square sides with two minor
+ends; recall $n_0=n_2$ in every square). An odd cluster has an odd number of
+links to squares, at least one. Hence
+\begin{equation}\label{eq:half}
+X\ \ge\ \tfrac12(c_1+c_3)+c_4=V'+\tfrac12\,(t_2+t_3+n_2),
+\end{equation}
+with equality if and only if the odd clusters can be perfectly matched in pairs
+that touch a common square (a triple through one of its two end triangles):
+each pair is then joined across that square at cost one and everything else is
+matched inside its cluster. The neighbours of the squares (Sec.~\ref{sec:inflation}) show which
+pairs can meet:
+\begin{itemize}\itemsep0pt
+\item[($\beta$)] the two edge singles of a triangle with $m=2$, at its major
+corner $v$ (ring square in the corner of the triangle);
+\item[($\alpha$)] an edge single on $(v,u)$, major at $v$, and the end at $u$ of
+the gap triple of an adjacent triangle with $m=2$ (ring square of $u$ facing
+the bond);
+\item[($\gamma$)] the ends at $v$ of the triples of the two tiles adjacent to a
+bond minor at $v$ (same ring square);
+\item[($\delta$, $\varepsilon$)] in a parent square, the end of the star triple
+of an $\m\m$ side and the edge single or star single of the adjacent side at
+their common corner;
+\item[($\zeta$)] two star singles on opposite sides of a square whose corners
+have equal $\tau$ (inner square).
+\end{itemize}
+Gap singles share no square with any odd cluster, and two isolated triangles
+share a square only in cases ($\beta$) and ($\zeta$).
+
+Equation~(\ref{eq:half}) alone would favour $t_2=t_3=n_2=0$, but then no
+isolated triangle has a partner and $X=2V'$, as for the majority rule. Sharing
+requires triples, and triples cost. Making this trade-off quantitative gives a
+bound that no orientation can beat:
+
+\begin{theorem}\label{thm:32}
+For every choice of the orientations $\tau$,
+\begin{equation}
+X(\tau)\ \ge\ \tfrac34\,c_1+c_4=\tfrac32\,V'+\tfrac14\,t_3\ \ge\ \tfrac32\,V'.
+\end{equation}
+\end{theorem}
+The proof is given in Appendix~\ref{app:32}.
+
+Equality would require $t_0=t_3=n_2=0$, every edge single paired by ($\beta$)
+in one of $V'$ triangles with $m=2$, the gap triples of those triangles paired
+with each other by ($\gamma$), and $m=1$ for all other triangles. The cost of
+the dodecagonal decoration can thus be reduced from two to at best three halves
+per dodecagon, i.e.\ the energy of the ideal tiling,
+$2JX/N\simeq0.287J$ per spin, to at best $0.215J$.
+
+\subsection{An effective frustrated model for the orientations}
+
+The preceding results turn the selection of the orientations into a local
+problem on the parent tiling: $\tau$ is an Ising field, $m(\Delta)$ counts the
+corners of a triangle at which $\tau$ disagrees with the parity of the
+triangle, and the magnetic energy rewards triangles with $m=2$ arranged so that
+their edge singles and triples pair up, squares with alternating $\tau$ (no
+star singles or triples), and the absence of $m=0$ and $m=3$. These
+requirements are mutually frustrated: on the approximant of
+Table~\ref{tab:tau}, local search finds no orientation in which all triangles
+have $m=2$ and all squares alternate (at least $74$ of the $278$ tiles violate
+it), and even alternation on all squares alone fails for at least $24$ of the
+$84$ squares.
+Exhaustive enumeration of all $2^{13}$ orientations on the smallest
+approximant ($V'=13$) gives $\min X=23$, i.e.\ $X/V'=1.77$ (majority rule $26$,
+maximum $28$), and simulated annealing of the exact $X$ on $V'=181$ from
+independent starts ends at $316$--$317$, $X/V'\simeq1.75$. The annealed
+orientations are unrelated to the majority rule and are dominated by the
+environments it forbids (about $70\%$ of the triangles have $m=2$, about $40\%$
+of the squares alternate). We therefore have
+\begin{equation}
+\tfrac32\ \le\ \min_\tau X/V'\ \lesssim\ 1.75 ,
+\end{equation}
+the upper value being numerical and for small approximants; whether the gap is
+closed by a better bound or by larger-scale order in $\tau$ is open.
+
+\section{Finite temperature: the tiling free energy induced by the spins}
+\label{sec:finiteT}
+
+If the tiling can rearrange (as in square--triangle random-tiling phases of
+particle systems), tracing out the spins on a given tiling
+$\mathcal T$ defines an effective tiling free energy
+$F_{\rm spin}(\mathcal T,T)=-k_{\mathrm B}T\ln Z(\mathcal T)$, which competes
+with the configurational entropy of the tilings. We write $K=J/k_{\mathrm B}T$
+and $\psi=\ln Z/N$ per vertex.
+
+\subsection{High-temperature expansion}
+
+With $v=\mp\tanh K$ for antiferromagnetic (ferromagnetic) coupling,
+\begin{equation}
+\ln Z=N\ln2+\Nb\ln\cosh K+\sum_{k\ge3}a_kv^k ,
+\end{equation}
+where the leading $a_k$ count the cycles of length $k$. In a square--triangle
+tiling the cycles of length three are the triangles, those of length four are
+the squares and the rhombi made of two triangles sharing an edge, and those of
+length five are the pairs triangle--square sharing an edge and the trapezoids
+made of three triangles in a row:
+\begin{equation}
+a_3=\Nt,\qquad a_4=N_\square+N_{tt},\qquad a_5=N_{ts}+P_3 .
+\end{equation}
+Here $N_{tt}$, $N_{ts}$, $N_{ss}$ are the numbers of edges shared by two
+triangles, a triangle and a square, two squares, and
+$P_3=\sum_t\binom{d_t}{2}$ with $d_t$ the number of triangles adjacent to
+triangle $t$. Edge counting gives $N_{ts}=3\Nt-2N_{tt}=4N_\square-2N_{ss}$,
+hence
+\begin{equation}
+N_{tt}=\tfrac12(3\Nt-4N_\square)+N_{ss},\qquad
+N_{ts}+P_3=3\Nt-N_{12},
+\end{equation}
+where $N_{12}=\sum_t d_t(3-d_t)/2$ is the number of triangles with one or two
+triangular neighbours. At fixed composition the dependence on the tiling is
+therefore
+\begin{equation}\label{eq:highT}
+\ln Z=\text{const}+N_{ss}\tanh^4\!K\ \pm\ N_{12}\tanh^5\!K+O(\tanh^6\!K),
+\end{equation}
+with the upper sign for antiferromagnetic coupling. The leading term is
+independent of the sign of $J$ and rewards contacts between squares (equivalently
+between triangles), i.e.\ demixing of the two tiles; the next term distinguishes
+the signs: antiferromagnetic coupling rewards triangles that sit at a
+square--triangle interface, ferromagnetic coupling penalises them.
+Table~\ref{tab:counts} lists the two numbers. The ideal dodecagonal tiling has
+almost no contacts between squares, $N_{ss}/\Nt=(2\sqrt3-3)/16$ (in the
+inflation, $N_{ss}$ equals the number of $\m\m$ bonds of the parent), and
+$N_{12}/\Nt=\sqrt3/2$. Equation~(\ref{eq:highT}) was checked against the exact
+$\ln Z$ of an approximant.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccc}
+\toprule
+tiling & $N_{tt}/\Nt$ & $N_{ss}/N_\square$ & $N_{12}/\Nt$\\
+\midrule
+triangular lattice & $3/2$ & -- & 0\\
+square lattice & -- & 2 & --\\
+$\sigma$ phase $3^2.4.3.4$ & $1/2$ & 0 & 1\\
+$3^3.4^2$ & 1 & 1 & 1\\
+ideal dodecagonal & $\tfrac{21}{16}-\tfrac38\sqrt3\simeq0.663$ & $\tfrac{2-\sqrt3}{4}\simeq0.067$ & $\tfrac{\sqrt3}{2}$\\
+\bottomrule
+\end{tabular}
+\caption{Local counts entering the high-temperature expansion.}
+\label{tab:counts}
+\end{table}
+
+\subsection{Exact free energies}
+
+For a periodic approximant $\ln Z$ is obtained exactly at any temperature from
+the four Kac--Ward determinants of the torus~\cite{kacward1952} (Appendix~\ref{app:num}). The implementation reproduces
+brute-force enumeration on small tori, the Onsager and Houtappel free energies
+of the square and triangular lattices, the series~(\ref{eq:highT}), and at low
+temperature the values of Secs.~\ref{sec:gs} and~\ref{sec:entropy}:
+$\psi-K(\Nb-2\Nf)/N\to0.137$ at $K=3$ for $n=3$, against
+$s_0=0.1357$ from the count of perfect matchings.
+
+We compare, at the dodecagonal composition $\Nt/N_\square=4/\sqrt3$, the ideal
+tiling with two demixed states whose configurational entropy vanishes:
+coexistence of the triangular and square lattices (vertex fractions $0.536$ and
+$0.464$), and coexistence of the $\sigma$ phase with the triangular lattice
+($0.928$ and $0.072$). Figure~\ref{fig:stab} shows
+$\Delta\psi=\psi_{\rm competitor}-\psi_{\rm ideal}$. For antiferromagnetic
+coupling $\Delta\psi$ grows without bound on cooling, with slope
+$(E_{\rm ideal}-E_{\rm comp})/NJ=2X/N\simeq0.287$ at low temperature, and it is
+already large near $k_{\mathrm B}T\sim J$ because the square lattice orders
+($k_{\mathrm B}T_{\mathrm N}=2.27J$) while the dodecagonal tiling cannot. For
+ferromagnetic coupling all tilings of a given composition have the same ground
+energy and $\Delta\psi$ stays below $0.03$ at all temperatures.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_stability.pdf}
+\caption{Spin free-energy advantage per vertex, in units of $k_{\mathrm B}T$, of
+demixed states over the ideal dodecagonal tiling at the same composition
+(exact, approximant with $2521$ spins; square and triangular lattices from the
+closed forms). The horizontal line is the random-tiling entropy of the
+dodecagonal phase. Dotted: leading term of Eq.~(\ref{eq:highT}).}
+\label{fig:stab}
+\end{figure}
+
+\subsection{Stability of the dodecagonal phase}
+
+The dodecagonal random-tiling phase has a configurational entropy of about
+$0.12\,k_{\mathrm B}$ per vertex~\cite{widom1993,kalugin1994}. Taking the ideal tiling as
+representative of the spin free energy of that phase, it is unstable against
+demixing when $\Delta\psi>0.12$:
+\begin{equation}
+k_{\mathrm B}T^*\simeq1.5\,J\quad\text{(triangular + square)},\qquad
+k_{\mathrm B}T\simeq1.0\,J\quad(\sigma\text{ + triangular}).
+\end{equation}
+The leading term of Eq.~(\ref{eq:highT}) alone gives $1.65J$. Hence an
+antiferromagnetic coupling between particles that are free to rearrange
+destroys the dodecagonal phase below a temperature of order $J$, in favour of
+coexisting triangular and N\'eel-ordered square domains, whereas a
+ferromagnetic coupling of the same strength leaves it stable at all
+temperatures. At $T\to0$ all demixed states have the energy
+$-J(\Nt/2+2N_\square)$ and the triangular--square coexistence is selected by its
+residual entropy ($0.323\times0.536=0.173$ per vertex, against $0.023$ for
+$\sigma$ + triangular).
+
+Three approximations enter this estimate: the spin free energy of the random
+tilings is replaced by that of the ideal tiling (the ensemble can lower its
+free energy by reweighting towards tilings with more contacts between squares,
+which smears the instability into a gradual change of the ensemble); interface
+free energies of the demixed state are neglected; and the configurational
+entropy is taken at its maximum value. The scale $T^*\sim J$ and the contrast
+between the two signs of the coupling do not depend on these.
+
+\section{Triangle--rhombus tilings of the square-shoulder model}
+\label{sec:tr}
+
+
+The degenerate ground states of the hard-core square-shoulder model~\cite{dotera2014,hcss} at
+$\lambda^*=2\cos15^\circ$ are tilings by equilateral triangles of side
+$\lambda^*$ and $30^\circ$ rhombi, not square--triangle tilings; the
+twelvefold state has $N_A/N_R=2/\sqrt3$ triangles per rhombus. Particles then
+have neighbours at two distances: the tile edges ($\lambda^*$) and the short
+diagonals of the rhombi (core contacts, distance $1$). We therefore consider
+\begin{equation}
+H=J_\lambda\sum_{\text{edges}}s_is_j+J_1\sum_{\text{diagonals}}s_is_j ,\qquad
+r=|J_1|/|J_\lambda| ,
+\end{equation}
+with both signs of each coupling. With the diagonals the graph is a planar
+triangulation with faces $A$ (three edges) and $B$ (two edges and a diagonal,
+two per rhombus). An $A$ face is frustrated if $J_\lambda>0$, a $B$ face if
+$J_1>0$, and the ground state is a minimum-weight $T$-join with weights
+$|J_\lambda|$, $|J_1|$; at finite temperature the Kac--Ward method applies
+unchanged. Pairs at distance $\lambda^*$ that are not tile edges (about $0.4$
+per particle in random tilings) are not coupled here; including them makes the
+graph non-planar.
+
+Tilings were taken from the square-shoulder project~\cite{hcss}: a second-order
+approximant ($1590$ particles) and eight uniform random-tiling samples obtained
+from it by hexagon flips. The reference is the demixed state of the same
+composition, the triangular lattice ($e_A$) coexisting with the thin-rhombus
+lattice ($e_B$, an anisotropic triangular lattice), with vertex fractions
+$0.366$ and $0.634$.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llcc}
+\toprule
+signs & range of $r$ & $\Delta e/|J_\lambda|$ (random tiling $-$ demixed) & selection at $T=0$\\
+\midrule
+AF$_\lambda$, $J_1=0$ & -- & $0.232$ & yes\\
+AF$_\lambda$, AF$_1$ & $r<1$ & $0.199$, $0.159$, $0.083$ at $r=\tfrac14,\tfrac12,\tfrac34$ & yes\\
+AF$_\lambda$, AF$_1$ & $r\ge1$ & $0$ (approximant), $<10^{-3}$ (random) & no\\
+AF$_\lambda$, FM$_1$ & all & $0.25$--$0.32$ & yes\\
+FM$_\lambda$, AF$_1$ & $r\le1$ & $0$ & no\\
+FM$_\lambda$, AF$_1$ & $r>1$ & $0.31$, $0.47$, $0.52$, $0.54$ at $r=1.25,1.5,2,3$ & yes\\
+FM$_\lambda$, FM$_1$ & all & $0$ & no\\
+\bottomrule
+\end{tabular}
+\caption{Ground-state energy per particle of the triangle--rhombus random
+tiling relative to the demixed state (mean of eight samples; standard deviations
+below $0.01$). The row-stacked crystal of the same tiles is degenerate with the
+demixed state in all cases.}
+\label{tab:tr}
+\end{table}
+
+Table~\ref{tab:tr} has a simple reading. The energy depends on the composition
+only whenever the frustration can be placed entirely on one kind of bond: for
+AF$_\lambda$, AF$_1$ with $r\ge1$ every face carries exactly one frustrated edge
+and no diagonal is frustrated (a perfect matching of the faces through edges),
+so the strongly coupled core-contact pairs are always antiparallel; for
+FM$_\lambda$, AF$_1$ with $r\le1$ all diagonals are frustrated and the state is
+ferromagnetic. In the other cases the cheapest bonds cannot absorb all the
+frustration, the remaining frustrated faces must be paired through the tiling
+as in Sec.~\ref{sec:ideal}, and the random tiling pays about a quarter of $|J_\lambda|$
+per particle.
+
+The configurational entropy of these tilings is much larger than for
+square--triangle tilings: filling the dodecagons of the $3.12.12$ arrangement
+independently gives $s_{\rm conf}\ge\ln4421/19=0.442$ per particle.
+Figure~\ref{fig:trstab} shows the exact spin free-energy advantage of the
+demixed state. Where the ground state selects, the random tiling becomes
+unstable only below
+$k_{\mathrm B}T^*\simeq0.65$, $0.42$, $0.85$, $1.06\,|J_\lambda|$ for
+($J_1=0$), (AF, AF, $r=\tfrac12$), (AF$_\lambda$, FM$_1$, $r=1$),
+(FM$_\lambda$, AF$_1$, $r=2$); these are upper bounds since the entropy is a
+lower bound. For AF$_\lambda$, AF$_1$ with $r\ge1$ the advantage saturates at
+$0.04$--$0.06$, an order of magnitude below the entropy: if the core contacts
+carry the stronger antiferromagnetic coupling, as expected for an interaction
+that decays with distance, the twelvefold random tiling of the square-shoulder
+model is stable against the magnetic coupling at all temperatures.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_tr_stability.pdf}
+\caption{Triangle--rhombus tilings: spin free-energy advantage per particle of
+the demixed state (triangular + thin-rhombus lattice) over the random tiling
+(exact, mean of two samples with $1590$ particles). Horizontal line: lower
+bound on the configurational entropy.}
+\label{fig:trstab}
+\end{figure}
+
+
+\paragraph{Antiferromagnetic couplings: dependence on $r$.}
+We keep the planar model (tile edges and core contacts only) and follow the
+all-antiferromagnetic case along $r=J_1/J_\lambda$. The ground-state cost
+$\Delta e(r)$ of the random tiling relative to the demixed state
+(Fig.~\ref{fig:trphase}a) is a concave, piecewise linear function of $r$: the
+minimum-weight $T$-join minimises $n_\lambda+rn_1$ over the numbers of frustrated
+edges and diagonals, so $\partial\Delta e/\partial r=-2(N_R-n_1)/N$ counts the
+rhombi whose diagonal is satisfied. For $r\to0$ about $90\%$ of the diagonals
+are frustrated; as $r$ grows more rhombi are opened to let the frustration
+cross them, and for $0.75<r<1$ the cost is linear,
+$\Delta e\simeq0.33\,(1-r)J_\lambda$, vanishing at $r=1$. For $r>1$ no diagonal
+is frustrated in the approximant; in the random-tiling samples a few are
+(about $5\times10^{-4}$ per rhombus).
+
+At low temperature
+$\Delta\psi\simeq K\Delta e(r)-\Delta s_{\rm spin}$, where
+$\Delta s_{\rm spin}\simeq-0.09$ is the difference of the residual spin
+entropies (random tiling minus demixed), so the random tiling is unstable below
+\begin{equation}
+k_{\mathrm B}T^*(r)\simeq\frac{\Delta e(r)}{s_{\rm conf}+\Delta s_{\rm spin}}
+\ \longrightarrow\ 0.9\,(1-r)\,J_\lambda\quad(r\to1),
+\end{equation}
+which agrees with the boundary obtained from the exact free energies
+(Fig.~\ref{fig:trphase}b). The magnetically induced demixing is thus confined
+to $J_1<J_\lambda$ and to temperatures below $0.65J_\lambda$; it disappears
+continuously as the core-contact coupling reaches the edge coupling.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_tr_phase.pdf}
+\caption{Triangle--rhombus tilings, antiferromagnetic $J_\lambda$ and $J_1$.
+(a) Ground-state energy per particle of the tiling relative to the demixed
+state. (b) Stability boundary of the random tiling, using the lower bound
+$s_{\rm conf}=\ln4421/19$ (so the boundary is an upper bound on $T^*$): points
+from exact free energies of two samples, dotted line from the low-temperature
+formula.}
+\label{fig:trphase}
+\end{figure}
+
+
+\paragraph{The protected regime $J_1>J_\lambda>0$.}
+Here no diagonal is frustrated: the two spins of every core contact are
+antiparallel. Each particle has at most two core contacts, so the contacts form
+open zigzag chains ($N-N_R$ of them, mean length $N/(N-N_R)\simeq2.7$
+particles, longest about $20$; $12$--$16\%$ of the particles are isolated), and
+each chain is a rigid staggered unit with one Ising variable $\sigma_C$. Summing
+the edge couplings between two chains with the staggered signs gives the
+effective model
+\begin{equation}
+H_{\rm eff}=J_\lambda\sum_{C<C'}m_{CC'}\,\sigma_C\sigma_{C'},\qquad
+m_{CC'}\in\{-1,0,+1\} ,
+\end{equation}
+in which about $40\%$ of the pairs of chains in contact decouple ($m=0$, two
+edges with opposite signs) and the remaining couplings are antiferromagnetic or
+ferromagnetic in the ratio $2:1$, with about four coupled neighbours per chain:
+a bond-disordered frustrated Ising model generated by the geometry alone.
+
+Its ground states are the perfect matchings of the faces through tile edges
+(every face has exactly one frustrated edge), which we counted with the
+Kasteleyn method~\cite{kasteleyn1961}. The residual entropy is $s_0=0.0625$ per particle for the
+approximant and $0.060\pm0.003$ for random-tiling samples, i.e.\ $0.16$--$0.17$
+per chain, a quarter of the value $\ln2$ of free chains; the same numbers are
+reached by the exact free energy at low temperature ($0.0625$ and $0.0653$ at
+$K=6$ for the approximant and one sample, against $0.0625$ and $0.0653$ from the
+count). The ground-state manifold is not frozen: only $3$--$7\%$ of the tile
+edges are never frustrated and $1$--$4\%$ always are
+(Fig.~\ref{fig:trchains}), and the clusters of chains whose relative
+orientation is fixed in all ground states remain small (the largest contains
+$3$--$12\%$ of the particles). In this regime the magnetic degrees of freedom
+thus form a correlated but disordered state of short staggered chains, at an
+energy that does not depend on the tiling.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/fig_tr_chains.pdf}
+\caption{Protected regime ($J_1>J_\lambda>0$) on the approximant: core contacts
+(thick) form rigid staggered chains; tile edges are coloured by the probability
+of being frustrated in the ground-state ensemble.}
+\label{fig:trchains}
+\end{figure}
+
+\section{Discussion and conclusions}\label{sec:concl}
+
+The results can be read as one statement about where frustration can be put.
+In a tiling with triangles an Ising antiferromagnet must frustrate at least one
+bond per pair of triangles; whether it can do with exactly that depends on
+whether the triangles can be paired through shared edges. In demixed
+square--triangle tilings they can. In the dodecagonal decoration they cannot:
+isolated triangles and 4-stars appear at a fixed density of two per dodecagon,
+whatever the orientations of the hexagons, and resolving them costs between
+$\tfrac32$ and $2$ extra frustrated bonds per dodecagon, exactly $2$ for the
+ideal tiling. This excess is a tiling Hamiltonian generated by the spins. At
+high temperature it reduces to a count of contacts between squares, the same
+for both signs of the coupling; at low temperature it is specific to the
+antiferromagnet and grows without bound relative to the configurational entropy
+of the random tiling, which therefore gives way to demixing below a temperature
+of order $J$.
+
+The triangle--rhombus tilings of the square-shoulder model show that this
+conclusion is not generic for dodecagonal structures. There the particles have
+a second, shorter neighbour distance, and a coupling on these core contacts
+offers the frustration a different place to go. As long as the core coupling is
+the weaker one the tiling still pays, and the region of instability shrinks
+linearly, $k_{\mathrm B}T^*\simeq0.9(1-r)J_\lambda$; once it is the stronger
+one, every face is frustrated on exactly one tile edge, the energy is a
+function of the composition alone, and the large configurational entropy of
+these tilings is untouched. An interaction that decays with distance favours
+this protected regime. Its spin state is itself of interest: rigid staggered
+chains coupled by a geometry-generated mixture of ferromagnetic, antiferromagnetic
+and vanishing bonds, with a small residual entropy and no frozen backbone.
+
+Several simplifications should be kept in mind. The stability temperatures use
+the ideal tiling (or a few random-tiling samples) as representative of the spin
+free energy of the random-tiling phase, neglect interfaces in the demixed
+state, and take the configurational entropy from the literature or from a lower
+bound; they fix scales and trends, not phase boundaries. For the
+triangle--rhombus tilings only tile edges and core contacts are coupled, so that
+the model stays planar and exactly solvable; pairs at the edge distance that
+are not tile edges would enter for an isotropic interaction and require
+numerical methods. Finally, the spins are Ising variables; continuous spins
+relieve frustration differently and are left for future work.
+
+Within these limits the picture is robust and suggests a simple design rule:
+magnetic interactions endanger an entropy-stabilised dodecagonal phase when
+they are antiferromagnetic and live on a single length scale, and are harmless
+when they are ferromagnetic or when a shorter, more strongly coupled bond is
+available to pair the spins.
+
+\appendix
+
+\section{Structure of the inflated tiling}\label{app:lemmas}
+
 \begin{lemma}[Vertices of the inflated tiling]\label{lem:vert}
 The vertices of $\mathcal T_n$ are of the following kinds.
 \begin{center}
@@ -188,81 +895,7 @@ separate the lone triangle from a square. Each square has two $\M\m$ sides
 two $\M\m$ bonds and triangles with $m=0,3$ have none, so there are also $2t_1$.
 \end{proof}
 
-\section{Clusters}
-
-From the description of the inflated tiling, a ring triangle touches two ring
-squares and, across its base, one outside tile; a gap triangle touches three
-dodecagons; a star triangle touches the inner square and two dodecagons. Using
-Lemma~\ref{lem:vert} to decide whether the tile across a boundary edge is a
-ring triangle or a ring square, one finds (primes refer to the parent tiling):
-
-\begin{proposition}\label{prop:clusters}
-The clusters of $\mathcal T_n$ ($n\ge1$) are
-\begin{itemize}\itemsep0pt
-\item the central hexagon of every dodecagon (size 6; $V'$ of them);
-\item on every $\M\M$ parent bond the two facing ring triangles (\emph{ring pair});
-\item on every $\M\m$ parent bond the ring triangle of the major end, isolated
-(\emph{edge single});
-\item in a parent triangle with $m'=0,1,3$: the gap triangle alone (\emph{gap
-single}), with one ring triangle (\emph{gap pair}), or with three ring triangles
-attached to it (\emph{4-star});
-\item in a parent square: on the $\M\M$ side the star triangle alone (\emph{star
-single}), on each $\M\m$ side the star triangle with the ring triangle of the
-minor end (\emph{star pair}), on the $\m\m$ side the star triangle between two
-ring triangles (\emph{triple}).
-\end{itemize}
-Hence cluster sizes are $1,2,3,4,6$, with
-\begin{equation}
-c_6=V',\qquad c_4=t_3',\qquad c_3=S',\qquad c_1=2S'+S'+t_0' ,
-\end{equation}
-and, by Lemma~\ref{lem:count},
-\begin{equation}\label{eq:2V}
-c_1+c_4=3S'+t_0'+t_3'=T'+2S'=2V'.
-\end{equation}
-\end{proposition}
-
-Since triangles with $m=3$ are exactly the isolated ones (Lemma~\ref{lem:m}),
-$c_4=c_1'$ and $c_1=2V'-c_1'$. With $N_\triangle=4sV'$ in the limit this gives
-the fractions of triangles in clusters of each size,
-\begin{equation}
-f_1=\tfrac18,\quad
-f_2=\tfrac{27}{8}-\tfrac74\sqrt3,\quad
-f_3=\tfrac{21\sqrt3-36}{4},\quad
-f_4=\tfrac{7-4\sqrt3}{2},\quad
-f_6=\tfrac32(2-\sqrt3),
-\end{equation}
-i.e.\ $12.5\%$, $34.4\%$, $9.3\%$, $3.6\%$ and $40.2\%$.
-
-\section{Ground-state energy}
-
-\begin{theorem}\label{thm:main}
-For every $n\ge1$ the minimal number of frustrated bonds on $\mathcal T_n$ is
-\begin{equation}
-\Nf=\frac{\Nt}{2}+c_1+c_4=\frac{\Nt}{2}+2V_{n-1}.
-\end{equation}
-In the limit $n\to\infty$,
-\begin{equation}
-\frac{\Nf}{\Nt}=\frac{3-\sqrt3}{2},\qquad
-\frac{\Nf}{\Nb}=2-\sqrt3,\qquad
-\frac{E_0}{J\Nb}=-(2\sqrt3-3)\simeq-0.4641 .
-\end{equation}
-\end{theorem}
-For comparison $E_0/(J\Nb)=-1/3$ on the triangular lattice and $-3/5$ on the
-$\sigma$ phase $3^2.4.3.4$ (the Shastry--Sutherland lattice), where all
-triangles pair up.
-
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.7\textwidth]{figures/fig_clusters_groundstate.pdf}
-\caption{Triangle clusters of the ideal tiling, coloured by size, and the
-frustrated bonds (thick) of the ground state produced by the construction of
-Sec.~\ref{sec:upper}. Triangles are paired through a shared frustrated bond;
-each isolated triangle is paired across one square (two frustrated bonds on
-that square); in a 4-star the central triangle is frustrated on all three bonds.}
-\label{fig:gs}
-\end{figure}
-\subsection{Lower bound}
+\section{Lower bound of Theorem~\ref{thm:main}}\label{app:lower}
 
 A \emph{$T$-cut} is the set $\delta(X)$ of dual links leaving a set $X$ of
 tiles that contains an odd number of triangles; every $T$-join meets every
@@ -295,7 +928,7 @@ require $m'=2$.
 bonds of a parent triangle with $m'=3$; these bonds are $\m\m$, so the tile
 across is a ring square and no isolated triangle is adjacent. \qed
 
-\subsection{Upper bound: local construction}\label{sec:upper}
+\section{Upper bound of Theorem~\ref{thm:main}: local construction}\label{sec:upper}
 
 A $T$-join attaining the bound is specified by giving every isolated triangle
 (\emph{single}) a partner triangle across one square, such that the triangles
@@ -418,186 +1051,8 @@ triangles, every triple one end or all three, every hexagon at a centre four
 or six triangles and no other hexagon is touched. This proves the upper bound
 for $n\ge2$; for $n=1$ it is checked directly ($\Nf=9$ per dodecagon). \qed
 
-\begin{remark}
-The following were verified by exhaustive computation on periodic
-approximants (up to $489\,061$ spins): the statements of
-Lemmas~\ref{lem:m}--\ref{lem:count} for $\mathcal T_0,\dots,\mathcal T_5$; the
-admissibility of the weights of the lower bound for $n=1,\dots,4$; and the
-construction above (every single used once, adjacency of every pair through a
-square, perfect matchability of every cluster remainder) for $n=2,\dots,5$.
-Independent minimum-weight matching gives the same $\Nf$ for $n\le3$.
-\end{remark}
+\section{Proof of Theorem~\ref{thm:32}}\label{app:32}
 
-\section{Residual entropy}
-
-Because the lower bound is tight, complementary slackness characterises the
-ground states: a $T$-join is minimal if and only if every triangle outside the
-4-stars has degree one, every 4-star centre has degree three, and every single
-is joined through exactly one of its squares to exactly one further triangle.
-Ground states are therefore the perfect matchings of the planar graph $G'$
-whose nodes are the triangles (4-stars removed) and whose links are shared
-edges and the connections ``single--square--triangle''. We counted them with the
-Kasteleyn--Pfaffian method.
-
-\begin{center}
-\begin{tabular}{rrrr}
-\toprule
-$n$ & spins $N$ & $\ln g$ & $\ln g/N$\\
-\midrule
-2 & 181 & 25.28 & 0.13967\\
-3 & 2\,521 & 342.03 & 0.13567\\
-4 & 35\,113 & 4\,754.86 & 0.13542\\
-5 & 489\,061 & 66\,219.06 & 0.13540\\
-\bottomrule
-\end{tabular}
-\end{center}
-The residual entropy is $s_0\simeq0.1354\,k_{\mathrm B}$ per spin
-($0.1263$ per triangle), about $42\%$ of the triangular-lattice value $0.3231$.
-The two matchings of each untouched hexagon alone would give
-$\ln2/(7+4\sqrt3)\simeq0.050$; the rest comes from the choice of partner of the
-singles. $G'$ is connected apart from the 4-stars and its Pfaffian does not
-factorise into local terms (for $n=2$ one of the four torus Pfaffians is
-$2^8\cdot11\cdot17\cdot19\cdot311\cdot337$), so no closed form is expected.
-On the torus the count includes all four homology classes, of which one
-corresponds to spin configurations; this changes $\ln g$ by $O(1)$.
-
-\section{Dependence on the tiling}
-
-\subsection{General square--triangle tilings}
-
-For any tiling by $\Nt$ triangles and $N_\square$ squares,
-$\Nb=\tfrac32\Nt+2N_\square$ and therefore
-\begin{equation}
-E_0=-J\Bigl(\frac{\Nt}{2}+2N_\square\Bigr)+2JX,\qquad X=\Nf-\frac{\Nt}{2}\ge0 .
-\end{equation}
-The first term depends only on the composition; the \emph{excess} $X$ is a
-property of the arrangement of the tiles. $X=0$ if and only if every triangle
-cluster has a perfect matching through shared edges. This holds for the
-triangular lattice, for the $\sigma$ phase $3^2.4.3.4$ and for the phase
-$3^3.4^2$ (rows of triangles), and hence for any coexistence of them at any
-composition. An antiferromagnetic coupling therefore lifts the degeneracy of
-the square--triangle ensemble in favour of tilings with matchable clusters, and
-the ideal dodecagonal tiling, with $X=2V'$, i.e.\
-$2/(7+4\sqrt3)\simeq0.144$ per spin, is not among them: its energy lies
-$2JX/N\simeq0.287\,J$ per spin above the bound.
-
-\subsection{Dodecagonal decorations with arbitrary orientations}
-
-Keep the parent tiling fixed and let the orientation of the hexagon in the
-dodecagon of each parent vertex be a free variable $\tau_v\in\{0,1\}$ (the
-parity of its spokes); the majority rule is the choice $\tau_v=p_v$. All tilings
-obtained in this way are square--triangle tilings with the same numbers of
-tiles. Calling a bond major at $v$ if its parity equals $\tau_v$, the
-description of the clusters is unchanged: an $\M\M$ bond carries a ring pair,
-an $\M\m$ bond an edge single, a parent triangle with $m$ minor corners a gap
-cluster of $1+m$ triangles ($m=0,\dots,3$), and a side of a parent square with
-$j$ minor ends a star cluster of $1+j$ triangles.
-
-\begin{proposition}\label{prop:inv}
-For every choice of $\tau$,
-\begin{equation}
-c_1+c_4=2V',\qquad V'\le X(\tau) .
-\end{equation}
-\end{proposition}
-\begin{proof}
-At each corner of a parent square exactly one of the two sides is major, so the
-numbers $n_2$, $n_0$ of sides with two and with no major ends are equal, and
-the number of $\M\m$ sides is $4-2n_2$. A parent triangle with $m$ minor corners
-has $m(3-m)$ bonds of type $\M\m$, i.e.\ two for $m=1,2$ and none otherwise.
-Counting every $\M\m$ bond from its two tiles,
-$\#\M\m=t_1+t_2+2S'-\sum_\square n_2$. The isolated triangles are the edge
-singles, the gap singles ($t_0$) and the star singles ($\sum_\square n_2$), and
-the clusters of four are the $t_3$ 4-stars, so
-$c_1+c_4=t_0+t_1+t_2+t_3+2S'=T'+2S'=2V'$.
-For the bound, write $X=\tfrac12\sum_\square\deg_F+\#\{\text{triangles of degree
-}3\}$ for a $T$-join $F$. Every isolated triangle sends at least one link of
-$F$ into a square, and a 4-star either has its centre of degree $3$ or sends at
-least two such links. Hence $X\ge c_1/2+c_4\ge V'$.
-\end{proof}
-
-The number of defective objects is thus fixed at two per dodecagon by the
-decoration itself; the orientations only decide how cheaply they are resolved.
-For the majority rule no square touches two isolated triangles and every object
-costs a full unit, $X=2V'$ (Theorem~\ref{thm:main}). Savings require two
-isolated triangles on one square, which happens around parent triangles with
-$m=2$ and in parent squares whose four corners have equal $\tau$; both are
-excluded by the majority rule (Lemmas~\ref{lem:m} and~\ref{lem:sq}). They come
-together with additional triples, which must each give away a triangle, so the
-net gain is small.
-
-\begin{table}[h]
-\centering
-\begin{tabular}{lcc}
-\toprule
-orientations $\tau$ & $X$ & $X/V'$\\
-\midrule
-majority rule (ideal tiling) & 362 & 2.000\\
-minority rule ($\tau=1-p$) & 362 & 2.000\\
-uniform, $\tau\equiv0$ / $\tau\equiv1$ & 379 / 362 & 2.094 / 2.000\\
-random (40 samples) & $348.7\pm2.3$ & $1.927\pm0.013$\\
-lowest found by annealing & $316$ & $1.746$\\
-lower bound of Theorem~\ref{thm:32} & 271.5 & 1.500\\
-\bottomrule
-\end{tabular}
-\caption{Excess $X$ for different hexagon orientations on the parent
-approximant $\mathcal T_2$ ($V'=181$, $2521$ spins), from exact minimum-weight
-matching. The two uniform values differ because this small approximant is not
-twelvefold symmetric.}
-\label{tab:tau}
-\end{table}
-
-Table~\ref{tab:tau} shows that within the dodecagonal family $X$ varies by
-$10$--$15\%$ between the orientations examined (see Sec.~\ref{sec:odd} for the origin of the savings), and that the ideal tiling sits
-at the upper end: its frustration cost is essentially that of the decoration.
-Compared with the gap to the matchable tilings ($X=0$) this dependence is weak.
-
-\subsection{Odd clusters and a sharper bound}\label{sec:odd}
-
-Write $X=\tfrac12L+D$ for a $T$-join $F$, where $L$ counts the ends of links of
-$F$ on squares and $D$ the triangles of degree three. For arbitrary $\tau$ the
-clusters of odd size are the $c_1=2V'-t_3$ isolated triangles (edge singles on
-$\M\m$ bonds, gap singles of triangles with $m=0$, star singles on square sides
-with two major ends) and the $c_3=t_2+n_2$ \emph{triples} (gap triples of
-triangles with $m=2$, star triples on the $n_2$ square sides with two minor
-ends; recall $n_0=n_2$ in every square). An odd cluster has an odd number of
-links to squares, at least one. Hence
-\begin{equation}\label{eq:half}
-X\ \ge\ \tfrac12(c_1+c_3)+c_4=V'+\tfrac12\,(t_2+t_3+n_2),
-\end{equation}
-with equality if and only if the odd clusters can be perfectly matched in pairs
-that touch a common square (a triple through one of its two end triangles):
-each pair is then joined across that square at cost one and everything else is
-matched inside its cluster. The neighbours of the squares (Sec.~2) show which
-pairs can meet:
-\begin{itemize}\itemsep0pt
-\item[($\beta$)] the two edge singles of a triangle with $m=2$, at its major
-corner $v$ (ring square in the corner of the triangle);
-\item[($\alpha$)] an edge single on $(v,u)$, major at $v$, and the end at $u$ of
-the gap triple of an adjacent triangle with $m=2$ (ring square of $u$ facing
-the bond);
-\item[($\gamma$)] the ends at $v$ of the triples of the two tiles adjacent to a
-bond minor at $v$ (same ring square);
-\item[($\delta$, $\varepsilon$)] in a parent square, the end of the star triple
-of an $\m\m$ side and the edge single or star single of the adjacent side at
-their common corner;
-\item[($\zeta$)] two star singles on opposite sides of a square whose corners
-have equal $\tau$ (inner square).
-\end{itemize}
-Gap singles share no square with any odd cluster, and two isolated triangles
-share a square only in cases ($\beta$) and ($\zeta$).
-
-Equation~(\ref{eq:half}) alone would favour $t_2=t_3=n_2=0$, but then no
-isolated triangle has a partner and $X=2V'$, as for the majority rule. Sharing
-requires triples, and triples cost. Making this trade-off quantitative gives a
-bound that no orientation can beat:
-
-\begin{theorem}\label{thm:32}
-For every choice of the orientations $\tau$,
-\begin{equation}
-X(\tau)\ \ge\ \tfrac34\,c_1+c_4=\tfrac32\,V'+\tfrac14\,t_3\ \ge\ \tfrac32\,V'.
-\end{equation}
-\end{theorem}
-\begin{proof}
 Let $b$ and $z$ be the numbers of squares that receive the links of two
 isolated triangles in the ways ($\beta$) and ($\zeta$), and $u$ the number of
 isolated triangles whose link enters a square with no other isolated triangle,
@@ -615,337 +1070,71 @@ $\tfrac12L\ge\tfrac32b+2z+u\ge\tfrac34c_1$. Finally a 4-star either has its
 centre of degree three or has at least two links from its outer triangles; the
 squares these enter face $\m\m$ bonds and contain no isolated triangle, and the
 links are distinct from those of the triples counted above. This adds $c_4$.
-\end{proof}
+\qed
 
-Equality would require $t_0=t_3=n_2=0$, every edge single paired by ($\beta$)
-in one of $V'$ triangles with $m=2$, the gap triples of those triangles paired
-with each other by ($\gamma$), and $m=1$ for all other triangles. The cost of
-the dodecagonal decoration can thus be reduced from two to at best three halves
-per dodecagon, i.e.\ the energy of the ideal tiling,
-$2JX/N\simeq0.287J$ per spin, to at best $0.215J$.
+\section{Numerical methods and checks}\label{app:num}
 
-\subsection{An effective frustrated model for the orientations}
+\paragraph{Tilings.} Square--triangle tilings are periodic approximants obtained
+by $n$ inflations of the triangular lattice on a torus ($N=13$, $181$, $2521$,
+$35\,113$, $489\,061$ spins for $n=1,\dots,5$). Triangle--rhombus tilings are
+taken from the square-shoulder project~\cite{hcss}.
 
-The preceding results turn the selection of the orientations into a local
-problem on the parent tiling: $\tau$ is an Ising field, $m(\Delta)$ counts the
-corners of a triangle at which $\tau$ disagrees with the parity of the
-triangle, and the magnetic energy rewards triangles with $m=2$ arranged so that
-their edge singles and triples pair up, squares with alternating $\tau$ (no
-star singles or triples), and the absence of $m=0$ and $m=3$. These
-requirements are mutually frustrated: on the approximant of
-Table~\ref{tab:tau}, local search finds no orientation in which all triangles
-have $m=2$ and all squares alternate (at least $74$ of the $278$ tiles violate
-it), and even alternation on all squares alone fails for at least $24$ of the
-$84$ squares.
-Exhaustive enumeration of all $2^{13}$ orientations on the smallest
-approximant ($V'=13$) gives $\min X=23$, i.e.\ $X/V'=1.77$ (majority rule $26$,
-maximum $28$), and simulated annealing of the exact $X$ on $V'=181$ from
-independent starts ends at $316$--$317$, $X/V'\simeq1.75$. The annealed
-orientations are unrelated to the majority rule and are dominated by the
-environments it forbids (about $70\%$ of the triangles have $m=2$, about $40\%$
-of the squares alternate). We therefore have
-\begin{equation}
-\tfrac32\ \le\ \min_\tau X/V'\ \lesssim\ 1.75 ,
-\end{equation}
-the upper value being numerical and for small approximants; whether the gap is
-closed by a better bound or by larger-scale order in $\tau$ is open.
+\paragraph{Ground states.} Minimum-weight $T$-joins are computed by
+minimum-weight perfect matching~\cite{edmonds1973,higgott2023}. The following
+were verified exhaustively: the statements of
+Lemmas~\ref{lem:m}--\ref{lem:count} for $\mathcal T_0,\dots,\mathcal T_5$; the
+admissibility of the weights of the lower bound for $n=1,\dots,4$; the
+construction of Appendix~\ref{sec:upper} (every isolated triangle used once,
+adjacency of every pair through a square, perfect matchability of every cluster
+remainder) for $n=2,\dots,5$; and Theorem~\ref{thm:32} for all $2^{13}$
+orientations on the smallest approximant. Independent matching gives the same
+$\Nf$ as Theorem~\ref{thm:main} for $n\le3$.
 
-\section{Finite temperature: the tiling free energy induced by the spins}
-\label{sec:finiteT}
+\paragraph{Counting and free energies.} Perfect matchings are counted with
+Kasteleyn orientations~\cite{kasteleyn1961,fisher1966} and partition functions
+with the four Kac--Ward determinants of the torus~\cite{kacward1952}, both by
+sparse factorisation; on the torus we use the largest of the four terms, which
+changes $\ln g$ or $\ln Z$ by $O(1)$. The free-energy code reproduces
+brute-force enumeration on small tori, the closed forms for the square,
+triangular and anisotropic triangular lattices~\cite{onsager1944,houtappel1950},
+the high-temperature series~(\ref{eq:highT}) to fifth order, and, at low
+temperature, the ground-state energies and the residual entropies obtained
+independently from the matching counts (Secs.~\ref{sec:entropy}
+and~\ref{sec:tr}).
 
-If the tiling can rearrange (as in square--triangle random-tiling phases of
-particle systems), tracing out the spins on a given tiling
-$\mathcal T$ defines an effective tiling free energy
-$F_{\rm spin}(\mathcal T,T)=-k_{\mathrm B}T\ln Z(\mathcal T)$, which competes
-with the configurational entropy of the tilings. We write $K=J/k_{\mathrm B}T$
-and $\psi=\ln Z/N$ per vertex.
+\paragraph{Code and data.} All scripts, the tilings used in Sec.~\ref{sec:tr}
+and the figures are available at
+\texttt{github.com/cywon-commits/dodecagonal\_ising\_afm}.
 
-\subsection{High-temperature expansion}
-
-With $v=\mp\tanh K$ for antiferromagnetic (ferromagnetic) coupling,
-\begin{equation}
-\ln Z=N\ln2+\Nb\ln\cosh K+\sum_{k\ge3}a_kv^k ,
-\end{equation}
-where the leading $a_k$ count the cycles of length $k$. In a square--triangle
-tiling the cycles of length three are the triangles, those of length four are
-the squares and the rhombi made of two triangles sharing an edge, and those of
-length five are the pairs triangle--square sharing an edge and the trapezoids
-made of three triangles in a row:
-\begin{equation}
-a_3=\Nt,\qquad a_4=N_\square+N_{tt},\qquad a_5=N_{ts}+P_3 .
-\end{equation}
-Here $N_{tt}$, $N_{ts}$, $N_{ss}$ are the numbers of edges shared by two
-triangles, a triangle and a square, two squares, and
-$P_3=\sum_t\binom{d_t}{2}$ with $d_t$ the number of triangles adjacent to
-triangle $t$. Edge counting gives $N_{ts}=3\Nt-2N_{tt}=4N_\square-2N_{ss}$,
-hence
-\begin{equation}
-N_{tt}=\tfrac12(3\Nt-4N_\square)+N_{ss},\qquad
-N_{ts}+P_3=3\Nt-N_{12},
-\end{equation}
-where $N_{12}=\sum_t d_t(3-d_t)/2$ is the number of triangles with one or two
-triangular neighbours. At fixed composition the dependence on the tiling is
-therefore
-\begin{equation}\label{eq:highT}
-\ln Z=\text{const}+N_{ss}\tanh^4\!K\ \pm\ N_{12}\tanh^5\!K+O(\tanh^6\!K),
-\end{equation}
-with the upper sign for antiferromagnetic coupling. The leading term is
-independent of the sign of $J$ and rewards contacts between squares (equivalently
-between triangles), i.e.\ demixing of the two tiles; the next term distinguishes
-the signs: antiferromagnetic coupling rewards triangles that sit at a
-square--triangle interface, ferromagnetic coupling penalises them.
-Table~\ref{tab:counts} lists the two numbers. The ideal dodecagonal tiling has
-almost no contacts between squares, $N_{ss}/\Nt=(2\sqrt3-3)/16$ (in the
-inflation, $N_{ss}$ equals the number of $\m\m$ bonds of the parent), and
-$N_{12}/\Nt=\sqrt3/2$. Equation~(\ref{eq:highT}) was checked against the exact
-$\ln Z$ of an approximant.
-
-\begin{table}[h]
-\centering
-\begin{tabular}{lccc}
-\toprule
-tiling & $N_{tt}/\Nt$ & $N_{ss}/N_\square$ & $N_{12}/\Nt$\\
-\midrule
-triangular lattice & $3/2$ & -- & 0\\
-square lattice & -- & 2 & --\\
-$\sigma$ phase $3^2.4.3.4$ & $1/2$ & 0 & 1\\
-$3^3.4^2$ & 1 & 1 & 1\\
-ideal dodecagonal & $\tfrac{21}{16}-\tfrac38\sqrt3\simeq0.663$ & $\tfrac{2-\sqrt3}{4}\simeq0.067$ & $\tfrac{\sqrt3}{2}$\\
-\bottomrule
-\end{tabular}
-\caption{Local counts entering the high-temperature expansion.}
-\label{tab:counts}
-\end{table}
-
-\subsection{Exact free energies}
-
-For a periodic approximant $\ln Z$ is obtained exactly at any temperature from
-the four Kac--Ward determinants of the torus. The implementation reproduces
-brute-force enumeration on small tori, the Onsager and Houtappel free energies
-of the square and triangular lattices, the series~(\ref{eq:highT}), and at low
-temperature the values of Secs.~4 and~5:
-$\psi-K(\Nb-2\Nf)/N\to0.137$ at $K=3$ for $n=3$, against
-$s_0=0.1357$ from the count of perfect matchings.
-
-We compare, at the dodecagonal composition $\Nt/N_\square=4/\sqrt3$, the ideal
-tiling with two demixed states whose configurational entropy vanishes:
-coexistence of the triangular and square lattices (vertex fractions $0.536$ and
-$0.464$), and coexistence of the $\sigma$ phase with the triangular lattice
-($0.928$ and $0.072$). Figure~\ref{fig:stab} shows
-$\Delta\psi=\psi_{\rm competitor}-\psi_{\rm ideal}$. For antiferromagnetic
-coupling $\Delta\psi$ grows without bound on cooling, with slope
-$(E_{\rm ideal}-E_{\rm comp})/NJ=2X/N\simeq0.287$ at low temperature, and it is
-already large near $k_{\mathrm B}T\sim J$ because the square lattice orders
-($k_{\mathrm B}T_{\mathrm N}=2.27J$) while the dodecagonal tiling cannot. For
-ferromagnetic coupling all tilings of a given composition have the same ground
-energy and $\Delta\psi$ stays below $0.03$ at all temperatures.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.62\textwidth]{figures/fig_stability.pdf}
-\caption{Spin free-energy advantage per vertex, in units of $k_{\mathrm B}T$, of
-demixed states over the ideal dodecagonal tiling at the same composition
-(exact, approximant with $2521$ spins; square and triangular lattices from the
-closed forms). The horizontal line is the random-tiling entropy of the
-dodecagonal phase. Dotted: leading term of Eq.~(\ref{eq:highT}).}
-\label{fig:stab}
-\end{figure}
-
-\subsection{Stability of the dodecagonal phase}
-
-The dodecagonal random-tiling phase has a configurational entropy of about
-$0.12\,k_{\mathrm B}$ per vertex~[Widom; Kalugin]. Taking the ideal tiling as
-representative of the spin free energy of that phase, it is unstable against
-demixing when $\Delta\psi>0.12$:
-\begin{equation}
-k_{\mathrm B}T^*\simeq1.5\,J\quad\text{(triangular + square)},\qquad
-k_{\mathrm B}T\simeq1.0\,J\quad(\sigma\text{ + triangular}).
-\end{equation}
-The leading term of Eq.~(\ref{eq:highT}) alone gives $1.65J$. Hence an
-antiferromagnetic coupling between particles that are free to rearrange
-destroys the dodecagonal phase below a temperature of order $J$, in favour of
-coexisting triangular and N\'eel-ordered square domains, whereas a
-ferromagnetic coupling of the same strength leaves it stable at all
-temperatures. At $T\to0$ all demixed states have the energy
-$-J(\Nt/2+2N_\square)$ and the triangular--square coexistence is selected by its
-residual entropy ($0.323\times0.536=0.173$ per vertex, against $0.023$ for
-$\sigma$ + triangular).
-
-Three approximations enter this estimate: the spin free energy of the random
-tilings is replaced by that of the ideal tiling (the ensemble can lower its
-free energy by reweighting towards tilings with more contacts between squares,
-which smears the instability into a gradual change of the ensemble); interface
-free energies of the demixed state are neglected; and the configurational
-entropy is taken at its maximum value. The scale $T^*\sim J$ and the contrast
-between the two signs of the coupling do not depend on these.
-
-\section{Triangle--rhombus tilings of the square-shoulder model}
-\label{sec:tr}
-
-The degenerate ground states of the hard-core square-shoulder model at
-$\lambda^*=2\cos15^\circ$ are tilings by equilateral triangles of side
-$\lambda^*$ and $30^\circ$ rhombi, not square--triangle tilings; the
-twelvefold state has $N_A/N_R=2/\sqrt3$ triangles per rhombus. Particles then
-have neighbours at two distances: the tile edges ($\lambda^*$) and the short
-diagonals of the rhombi (core contacts, distance $1$). We therefore consider
-\begin{equation}
-H=J_\lambda\sum_{\text{edges}}s_is_j+J_1\sum_{\text{diagonals}}s_is_j ,\qquad
-r=|J_1|/|J_\lambda| ,
-\end{equation}
-with both signs of each coupling. With the diagonals the graph is a planar
-triangulation with faces $A$ (three edges) and $B$ (two edges and a diagonal,
-two per rhombus). An $A$ face is frustrated if $J_\lambda>0$, a $B$ face if
-$J_1>0$, and the ground state is a minimum-weight $T$-join with weights
-$|J_\lambda|$, $|J_1|$; at finite temperature the Kac--Ward method applies
-unchanged. Pairs at distance $\lambda^*$ that are not tile edges (about $0.4$
-per particle in random tilings) are not coupled here; including them makes the
-graph non-planar.
-
-Tilings were taken from the square-shoulder project: a second-order
-approximant ($1590$ particles) and eight uniform random-tiling samples obtained
-from it by hexagon flips. The reference is the demixed state of the same
-composition, the triangular lattice ($e_A$) coexisting with the thin-rhombus
-lattice ($e_B$, an anisotropic triangular lattice), with vertex fractions
-$0.366$ and $0.634$.
-
-\begin{table}[h]
-\centering
-\begin{tabular}{llcc}
-\toprule
-signs & range of $r$ & $\Delta e/|J_\lambda|$ (random tiling $-$ demixed) & selection at $T=0$\\
-\midrule
-AF$_\lambda$, $J_1=0$ & -- & $0.232$ & yes\\
-AF$_\lambda$, AF$_1$ & $r<1$ & $0.199$, $0.159$, $0.083$ at $r=\tfrac14,\tfrac12,\tfrac34$ & yes\\
-AF$_\lambda$, AF$_1$ & $r\ge1$ & $0$ (approximant), $<10^{-3}$ (random) & no\\
-AF$_\lambda$, FM$_1$ & all & $0.25$--$0.32$ & yes\\
-FM$_\lambda$, AF$_1$ & $r\le1$ & $0$ & no\\
-FM$_\lambda$, AF$_1$ & $r>1$ & $0.31$, $0.47$, $0.52$, $0.54$ at $r=1.25,1.5,2,3$ & yes\\
-FM$_\lambda$, FM$_1$ & all & $0$ & no\\
-\bottomrule
-\end{tabular}
-\caption{Ground-state energy per particle of the triangle--rhombus random
-tiling relative to the demixed state (mean of eight samples; standard deviations
-below $0.01$). The row-stacked crystal of the same tiles is degenerate with the
-demixed state in all cases.}
-\label{tab:tr}
-\end{table}
-
-Table~\ref{tab:tr} has a simple reading. The energy depends on the composition
-only whenever the frustration can be placed entirely on one kind of bond: for
-AF$_\lambda$, AF$_1$ with $r\ge1$ every face carries exactly one frustrated edge
-and no diagonal is frustrated (a perfect matching of the faces through edges),
-so the strongly coupled core-contact pairs are always antiparallel; for
-FM$_\lambda$, AF$_1$ with $r\le1$ all diagonals are frustrated and the state is
-ferromagnetic. In the other cases the cheapest bonds cannot absorb all the
-frustration, the remaining frustrated faces must be paired through the tiling
-as in Secs.~3--4, and the random tiling pays about a quarter of $|J_\lambda|$
-per particle.
-
-The configurational entropy of these tilings is much larger than for
-square--triangle tilings: filling the dodecagons of the $3.12.12$ arrangement
-independently gives $s_{\rm conf}\ge\ln4421/19=0.442$ per particle.
-Figure~\ref{fig:trstab} shows the exact spin free-energy advantage of the
-demixed state. Where the ground state selects, the random tiling becomes
-unstable only below
-$k_{\mathrm B}T^*\simeq0.65$, $0.42$, $0.85$, $1.06\,|J_\lambda|$ for
-($J_1=0$), (AF, AF, $r=\tfrac12$), (AF$_\lambda$, FM$_1$, $r=1$),
-(FM$_\lambda$, AF$_1$, $r=2$); these are upper bounds since the entropy is a
-lower bound. For AF$_\lambda$, AF$_1$ with $r\ge1$ the advantage saturates at
-$0.04$--$0.06$, an order of magnitude below the entropy: if the core contacts
-carry the stronger antiferromagnetic coupling, as expected for an interaction
-that decays with distance, the twelvefold random tiling of the square-shoulder
-model is stable against the magnetic coupling at all temperatures.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.62\textwidth]{figures/fig_tr_stability.pdf}
-\caption{Triangle--rhombus tilings: spin free-energy advantage per particle of
-the demixed state (triangular + thin-rhombus lattice) over the random tiling
-(exact, mean of two samples with $1590$ particles). Horizontal line: lower
-bound on the configurational entropy.}
-\label{fig:trstab}
-\end{figure}
-
-
-\paragraph{Antiferromagnetic couplings: dependence on $r$.}
-We keep the planar model (tile edges and core contacts only) and follow the
-all-antiferromagnetic case along $r=J_1/J_\lambda$. The ground-state cost
-$\Delta e(r)$ of the random tiling relative to the demixed state
-(Fig.~\ref{fig:trphase}a) is a concave, piecewise linear function of $r$: the
-minimum-weight $T$-join minimises $n_\lambda+rn_1$ over the numbers of frustrated
-edges and diagonals, so $\partial\Delta e/\partial r=-2(N_R-n_1)/N$ counts the
-rhombi whose diagonal is satisfied. For $r\to0$ about $90\%$ of the diagonals
-are frustrated; as $r$ grows more rhombi are opened to let the frustration
-cross them, and for $0.75<r<1$ the cost is linear,
-$\Delta e\simeq0.33\,(1-r)J_\lambda$, vanishing at $r=1$. For $r>1$ no diagonal
-is frustrated in the approximant; in the random-tiling samples a few are
-(about $5\times10^{-4}$ per rhombus).
-
-At low temperature
-$\Delta\psi\simeq K\Delta e(r)-\Delta s_{\rm spin}$, where
-$\Delta s_{\rm spin}\simeq-0.09$ is the difference of the residual spin
-entropies (random tiling minus demixed), so the random tiling is unstable below
-\begin{equation}
-k_{\mathrm B}T^*(r)\simeq\frac{\Delta e(r)}{s_{\rm conf}+\Delta s_{\rm spin}}
-\ \longrightarrow\ 0.9\,(1-r)\,J_\lambda\quad(r\to1),
-\end{equation}
-which agrees with the boundary obtained from the exact free energies
-(Fig.~\ref{fig:trphase}b). The magnetically induced demixing is thus confined
-to $J_1<J_\lambda$ and to temperatures below $0.65J_\lambda$; it disappears
-continuously as the core-contact coupling reaches the edge coupling.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\textwidth]{figures/fig_tr_phase.pdf}
-\caption{Triangle--rhombus tilings, antiferromagnetic $J_\lambda$ and $J_1$.
-(a) Ground-state energy per particle of the tiling relative to the demixed
-state. (b) Stability boundary of the random tiling, using the lower bound
-$s_{\rm conf}=\ln4421/19$ (so the boundary is an upper bound on $T^*$): points
-from exact free energies of two samples, dotted line from the low-temperature
-formula.}
-\label{fig:trphase}
-\end{figure}
-
-
-\paragraph{The protected regime $J_1>J_\lambda>0$.}
-Here no diagonal is frustrated: the two spins of every core contact are
-antiparallel. Each particle has at most two core contacts, so the contacts form
-open zigzag chains ($N-N_R$ of them, mean length $N/(N-N_R)\simeq2.7$
-particles, longest about $20$; $12$--$16\%$ of the particles are isolated), and
-each chain is a rigid staggered unit with one Ising variable $\sigma_C$. Summing
-the edge couplings between two chains with the staggered signs gives the
-effective model
-\begin{equation}
-H_{\rm eff}=J_\lambda\sum_{C<C'}m_{CC'}\,\sigma_C\sigma_{C'},\qquad
-m_{CC'}\in\{-1,0,+1\} ,
-\end{equation}
-in which about $40\%$ of the pairs of chains in contact decouple ($m=0$, two
-edges with opposite signs) and the remaining couplings are antiferromagnetic or
-ferromagnetic in the ratio $2:1$, with about four coupled neighbours per chain:
-a bond-disordered frustrated Ising model generated by the geometry alone.
-
-Its ground states are the perfect matchings of the faces through tile edges
-(every face has exactly one frustrated edge), which we counted with the
-Kasteleyn method. The residual entropy is $s_0=0.0625$ per particle for the
-approximant and $0.060\pm0.003$ for random-tiling samples, i.e.\ $0.16$--$0.17$
-per chain, a quarter of the value $\ln2$ of free chains; the same numbers are
-reached by the exact free energy at low temperature ($0.0625$ and $0.0653$ at
-$K=6$ for the approximant and one sample, against $0.0625$ and $0.0653$ from the
-count). The ground-state manifold is not frozen: only $3$--$7\%$ of the tile
-edges are never frustrated and $1$--$4\%$ always are
-(Fig.~\ref{fig:trchains}), and the clusters of chains whose relative
-orientation is fixed in all ground states remain small (the largest contains
-$3$--$12\%$ of the particles). In this regime the magnetic degrees of freedom
-thus form a correlated but disordered state of short staggered chains, at an
-energy that does not depend on the tiling.
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=0.6\textwidth]{figures/fig_tr_chains.pdf}
-\caption{Protected regime ($J_1>J_\lambda>0$) on the approximant: core contacts
-(thick) form rigid staggered chains; tile edges are coloured by the probability
-of being frustrated in the ground-state ensemble.}
-\label{fig:trchains}
-\end{figure}
+\begin{thebibliography}{99}
+\bibitem{stampfli1986} P. Stampfli, Helv. Phys. Acta \textbf{59}, 1260 (1986).
+\bibitem{oxborrow1993} M. Oxborrow and C. L. Henley, Phys. Rev. B \textbf{48}, 6966 (1993).
+\bibitem{imperor2021} M. Imp\'eror-Clerc, A. Jagannathan, P. Kalugin, and J.-F. Sadoc, Soft Matter (2021), doi:10.1039/D1SM01242H.
+\bibitem{talapin2009} D. V. Talapin \emph{et al.}, Nature \textbf{461}, 964 (2009).
+\bibitem{dotera2014} T. Dotera, T. Oshiro, and P. Ziherl, Nature \textbf{506}, 208 (2014).
+\bibitem{kawamura1991} H. Kawamura, Physica A \textbf{177}, 73 (1991).
+\bibitem{widom1993} M. Widom, Phys. Rev. Lett. \textbf{70}, 2094 (1993).
+\bibitem{kalugin1994} P. A. Kalugin, J. Phys. A \textbf{27}, 3599 (1994).
+\bibitem{vedmedenko2004} E. Y. Vedmedenko, U. Grimm, and R. Wiesendanger, Phys. Rev. Lett. \textbf{93}, 076407 (2004).
+\bibitem{thiem2015} S. Thiem and J. T. Chalker, Phys. Rev. B \textbf{92}, 224409 (2015).
+\bibitem{stripe2025} \emph{Stripe order in quasicrystals}, arXiv:2506.11230.
+\bibitem{family2025} \emph{Ground states of a family of frustrated spin models for quasicrystals and their approximants}, arXiv:2510.27260.
+\bibitem{shi2018} D. Shi \emph{et al.}, Nat. Phys. \textbf{14}, 309 (2018).
+\bibitem{tamura2025} R. Tamura \emph{et al.}, Nat. Phys. (2025), doi:10.1038/s41567-025-02858-0.
+\bibitem{toulouse1977} G. Toulouse, Commun. Phys. \textbf{2}, 115 (1977).
+\bibitem{bieche1980} I. Bieche, R. Maynard, R. Rammal, and J. P. Uhry, J. Phys. A \textbf{13}, 2553 (1980).
+\bibitem{barahona1982} F. Barahona, J. Phys. A \textbf{15}, 3241 (1982).
+\bibitem{edmonds1973} J. Edmonds and E. L. Johnson, Math. Program. \textbf{5}, 88 (1973).
+\bibitem{sadoc2017} J.-F. Sadoc and R. Mosseri, \emph{Quasiperiodic Frank--Kasper phases derived from the square--triangle dodecagonal tiling}, arXiv:1609.01624.
+\bibitem{shastry1981} B. S. Shastry and B. Sutherland, Physica B+C \textbf{108}, 1069 (1981).
+\bibitem{wannier1950} G. H. Wannier, Phys. Rev. \textbf{79}, 357 (1950).
+\bibitem{kasteleyn1961} P. W. Kasteleyn, Physica \textbf{27}, 1209 (1961).
+\bibitem{fisher1966} M. E. Fisher, J. Math. Phys. \textbf{7}, 1776 (1966).
+\bibitem{kacward1952} M. Kac and J. C. Ward, Phys. Rev. \textbf{88}, 1332 (1952).
+\bibitem{onsager1944} L. Onsager, Phys. Rev. \textbf{65}, 117 (1944).
+\bibitem{houtappel1950} R. M. F. Houtappel, Physica \textbf{16}, 425 (1950).
+\bibitem{higgott2023} O. Higgott and C. Gidney, \emph{Sparse Blossom: correcting a million errors per core second with minimum-weight matching}, arXiv:2303.15933.
+\bibitem{hcss} C. Won, hard-core square-shoulder tilings at $\lambda^*=2\cos15^\circ$ (in preparation); code at \texttt{github.com/cywon-commits/hardcore\_square\_shoulder}.
+\end{thebibliography}
 
 \end{document}
