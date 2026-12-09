@@ -10,8 +10,9 @@ residual entropy, and dependence on the tiling.
   (`c1`: isolated triangles, `c4`: four-triangle clusters, `V_{n-1}`: vertices of the parent tiling).
 - Limit: `N_f/N_b = 2 - sqrt(3)`, `E_0/(J N_b) = -(2 sqrt(3) - 3) = -0.4641`.
 - Ground states = perfect matchings of a planar graph; residual entropy `s_0 = 0.1354 k_B` per spin.
-- For any orientation of the dodecagon decoration `c1 + c4 = 2 V_{n-1}` is invariant and the
-  excess over `N_tri/2` is at least `V_{n-1}`; see `paper/`.
+- For any orientation `tau` of the hexagons in the dodecagon decoration, `c1 + c4 = 2 V_{n-1}` is invariant and the
+  excess `X = N_f - N_tri/2` obeys `X >= (3/2) V_{n-1}`; the ideal (majority-rule) tiling has `X = 2 V_{n-1}`,
+  the lowest value found numerically is about `1.75 V_{n-1}`; see `paper/`, Sec. 6.
 
 ## Layout
 
@@ -31,7 +32,11 @@ residual entropy, and dependence on the tiling.
 | `ent.py`, `ent2.py` | Kasteleyn-Pfaffian count of ground states (residual entropy) |
 | `bf.py` | brute-force check on the smallest approximant |
 | `figs.py` | figures of the paper (`python3 figs.py ../paper/figures`) |
-| `tdep.py`, `fast.py`, `feat.py`, `anneal.py` | dependence on the hexagon orientations (tiling dependence) |
+| `tdep.py`, `fast.py`, `feat.py` | excess X for arbitrary hexagon orientations (exact matching), local statistics |
+| `anneal.py`, `anneal2.py` | simulated annealing of the exact X (`anneal_cont_22.json`: best orientation found, X = 316 at V' = 181) |
+| `oddgraph.py` | odd-cluster matching estimate versus exact X |
+| `csp.py`, `csp_eval.py` | search for orientations with prescribed local environments (frustration of the local rules) |
+| `enum_small.py` | exhaustive minimum of X over all orientations on the 13-vertex parent |
 
 ## Requirements
 
