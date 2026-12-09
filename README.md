@@ -50,6 +50,7 @@ residual entropy, and dependence on the tiling.
 | `tr_samples.py` | generate triangle-rhombus tilings from the square-shoulder repository (needs `numba`) |
 | `tr.py`, `tr_ground.py` | two-coupling Ising model on triangle-rhombus tilings, T = 0 energies versus the demixed state |
 | `tr_kw.py`, `fig_tr.py` | exact free energies and stability figure for triangle-rhombus tilings |
+| `tr_core.py`, `tr_protected.py`, `fig_tr_chains.py` | protected regime J_1 > J_lam: core-contact chains, effective chain model, residual entropy (Kasteleyn), frozen edges |
 | `tr_r.py`, `tr_phase.py`, `fig_tr_phase.py` | all-antiferromagnetic model: energy cost versus r = J_1/J_lam, stability boundary T*(r) |
 | `enum_small.py` | exhaustive minimum of X over all orientations on the 13-vertex parent |
 

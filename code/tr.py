@@ -41,16 +41,16 @@ class TR:
         pos={}
         for i in range(N):
             for s_,(j,d,t) in enumerate(nb[i]): pos[(i,j,round(d[0],3),round(d[1],3))]=s_
-        seen=set(); self.faces=[]; self.bond_faces=collections.defaultdict(list)
+        seen=set(); self.faces=[]; self.fcent=[]; self.bond_faces=collections.defaultdict(list)
         for i in range(N):
             for s_ in range(len(nb[i])):
                 if (i,s_) in seen: continue
-                f=[]; a,sa=i,s_
+                f=[]; a,sa=i,s_; p=self.P[i].copy(); pts=[]
                 while (a,sa) not in seen:
-                    seen.add((a,sa)); j,d,t=nb[a][sa]; f.append(self.bid[key(a,j,d)])
+                    seen.add((a,sa)); j,d,t=nb[a][sa]; f.append(self.bid[key(a,j,d)]); pts.append(p.copy()); p=p+d
                     sb=pos[(j,a,round(-d[0],3)+0.0,round(-d[1],3)+0.0)]
                     a,sa=j,(sb-1)%len(nb[j])
-                self.faces.append(f)
+                self.faces.append(f); self.fcent.append(np.mean(pts,0))
         for fi,f in enumerate(self.faces):
             for b in f: self.bond_faces[b].append(fi)
         self.ftype=[]
