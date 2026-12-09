@@ -866,4 +866,44 @@ bound on the configurational entropy.}
 \label{fig:trstab}
 \end{figure}
 
+
+\paragraph{Antiferromagnetic couplings: dependence on $r$.}
+We keep the planar model (tile edges and core contacts only) and follow the
+all-antiferromagnetic case along $r=J_1/J_\lambda$. The ground-state cost
+$\Delta e(r)$ of the random tiling relative to the demixed state
+(Fig.~\ref{fig:trphase}a) is a concave, piecewise linear function of $r$: the
+minimum-weight $T$-join minimises $n_\lambda+rn_1$ over the numbers of frustrated
+edges and diagonals, so $\partial\Delta e/\partial r=-2(N_R-n_1)/N$ counts the
+rhombi whose diagonal is satisfied. For $r\to0$ about $90\%$ of the diagonals
+are frustrated; as $r$ grows more rhombi are opened to let the frustration
+cross them, and for $0.75<r<1$ the cost is linear,
+$\Delta e\simeq0.33\,(1-r)J_\lambda$, vanishing at $r=1$. For $r>1$ no diagonal
+is frustrated in the approximant; in the random-tiling samples a few are
+(about $5\times10^{-4}$ per rhombus).
+
+At low temperature
+$\Delta\psi\simeq K\Delta e(r)-\Delta s_{\rm spin}$, where
+$\Delta s_{\rm spin}\simeq-0.09$ is the difference of the residual spin
+entropies (random tiling minus demixed), so the random tiling is unstable below
+\begin{equation}
+k_{\mathrm B}T^*(r)\simeq\frac{\Delta e(r)}{s_{\rm conf}+\Delta s_{\rm spin}}
+\ \longrightarrow\ 0.9\,(1-r)\,J_\lambda\quad(r\to1),
+\end{equation}
+which agrees with the boundary obtained from the exact free energies
+(Fig.~\ref{fig:trphase}b). The magnetically induced demixing is thus confined
+to $J_1<J_\lambda$ and to temperatures below $0.65J_\lambda$; it disappears
+continuously as the core-contact coupling reaches the edge coupling.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_tr_phase.pdf}
+\caption{Triangle--rhombus tilings, antiferromagnetic $J_\lambda$ and $J_1$.
+(a) Ground-state energy per particle of the tiling relative to the demixed
+state. (b) Stability boundary of the random tiling, using the lower bound
+$s_{\rm conf}=\ln4421/19$ (so the boundary is an upper bound on $T^*$): points
+from exact free energies of two samples, dotted line from the low-temperature
+formula.}
+\label{fig:trphase}
+\end{figure}
+
 \end{document}
