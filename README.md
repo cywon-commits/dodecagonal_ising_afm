@@ -18,10 +18,15 @@ residual entropy, and dependence on the tiling.
   domains; with the random-tiling entropy 0.12 k_B per vertex the dodecagonal phase is unstable below
   `k_B T* = 1.5 J` for antiferromagnetic coupling and stable at all temperatures for ferromagnetic coupling.
 
+- Triangle + 30-degree-rhombus tilings (the actual lambda* tilings of the hard-core square-shoulder model), couplings
+  `J_lam` on tile edges and `J_1` on core contacts: the tiling is selected at T = 0 only when the frustration cannot be
+  put on one kind of bond; for antiferromagnetic `J_1 >= J_lam` the random tiling is stable at all temperatures.
+
 ## Layout
 
 - `paper/` – LaTeX draft (`ising_dodecagonal_groundstate.tex`) and figures.
 - `code/` – Python scripts (flat imports; run from inside `code/`).
+- `data/` – triangle-rhombus tilings generated with the code of `cywon-commits/hardcore_square_shoulder`.
 
 | script | purpose |
 |---|---|
@@ -42,6 +47,11 @@ residual entropy, and dependence on the tiling.
 | `csp.py`, `csp_eval.py` | search for orientations with prescribed local environments (frustration of the local rules) |
 | `kw.py` | exact Ising free energy on periodic tilings (Kac-Ward determinants on the torus), tiling constructors, local counts |
 | `ftemp.py`, `tstar.py`, `ferro.py`, `fig_ftemp.py` | free-energy curves, stability temperature T*, ferromagnetic comparison, figure |
+| `tr_samples.py` | generate triangle-rhombus tilings from the square-shoulder repository (needs `numba`) |
+| `tr.py`, `tr_ground.py` | two-coupling Ising model on triangle-rhombus tilings, T = 0 energies versus the demixed state |
+| `tr_kw.py`, `fig_tr.py` | exact free energies and stability figure for triangle-rhombus tilings |
+| `tr_core.py`, `tr_protected.py`, `fig_tr_chains.py` | protected regime J_1 > J_lam: core-contact chains, effective chain model, residual entropy (Kasteleyn), frozen edges |
+| `tr_r.py`, `tr_phase.py`, `fig_tr_phase.py` | all-antiferromagnetic model: energy cost versus r = J_1/J_lam, stability boundary T*(r) |
 | `enum_small.py` | exhaustive minimum of X over all orientations on the 13-vertex parent |
 
 ## Requirements
