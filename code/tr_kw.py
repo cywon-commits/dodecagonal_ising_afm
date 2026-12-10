@@ -1,4 +1,4 @@
-"""Exact free energy (Kac-Ward, torus) of the two-coupling Ising model on triangle-rhombus tilings and
+"""Largest-term Kac-Ward estimate of the free energy (torus) of the two-coupling Ising model on triangle-rhombus tilings and
 comparison with the demixed state (triangular lattice + thin-rhombus lattice)."""
 import sys, json, math, cmath
 import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sl
