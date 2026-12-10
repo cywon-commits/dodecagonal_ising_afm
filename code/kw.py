@@ -1,4 +1,5 @@
-"""Exact Ising free energy on periodic square-triangle tilings (Kac-Ward determinants on the torus).
+"""Ising free energy on periodic square-triangle tilings from Kac-Ward determinants on the torus.
+lnZ_parts returns the four terms; ftemp.py uses the largest one (an estimate, not the signed sum: see kw_signed.py).
 H = J sum s_i s_j (J>0 antiferromagnetic); K = J/k_B T."""
 import sys, math, cmath, itertools
 import numpy as np, scipy.sparse as sp, scipy.sparse.linalg as sl

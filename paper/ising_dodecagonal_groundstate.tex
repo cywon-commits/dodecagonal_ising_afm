@@ -28,7 +28,7 @@ states are the perfect matchings of a planar graph, with residual entropy
 $s_0\simeq0.1354\,k_{\mathrm B}$ per spin. (ii) The excess $2V'$ is a property
 of the dodecagonal decoration: for any orientation of its hexagons it is at
 least $\tfrac32V'$, whereas demixed tilings have none. (iii) If the tiling can
-rearrange, exact free energies show that this cost destabilises the dodecagonal
+rearrange, free-energy estimates from Kac--Ward determinants show that this cost destabilises the dodecagonal
 random-tiling phase below $k_{\mathrm B}T^*\simeq1.5J$ for antiferromagnetic
 coupling, but never for ferromagnetic coupling. (iv) In the triangle--rhombus
 tilings of the hard-core square-shoulder model, which have a second, shorter
@@ -77,7 +77,8 @@ Section~\ref{sec:orient} shows that the excess is a property of the dodecagonal
 decoration, bounds it for all orientations of the decoration, and identifies
 the frustrated effective model that governs them. Section~\ref{sec:finiteT}
 turns to finite temperature and to tilings that can rearrange: the spin free
-energy induces a tiling free energy, which we compute exactly and compare with
+energy induces a tiling free energy, which we estimate from Kac--Ward
+determinants and compare with
 the random-tiling entropy. Section~\ref{sec:tr} applies the same methods to the
 triangle--rhombus tilings of the hard-core square-shoulder model, where a
 second neighbour distance introduces a second coupling and changes the
@@ -298,8 +299,10 @@ $\ln2/(7+4\sqrt3)\simeq0.050$; the rest comes from the choice of partner of the
 singles. $G'$ is connected apart from the 4-stars and its Pfaffian does not
 factorise into local terms (for $n=2$ one of the four torus Pfaffians is
 $2^8\cdot11\cdot17\cdot19\cdot311\cdot337$), so no closed form is expected.
-On the torus the count includes all four homology classes, of which one
-corresponds to spin configurations; this changes $\ln g$ by $O(1)$.
+On the torus we use the largest of the four Pfaffians, which lies between one
+half of and the full number of matchings summed over the four homology classes,
+of which one corresponds to spin configurations; the values of $\ln g$ are
+therefore estimates with an error of $O(1)$.
 
 \section{Other orientations of the decoration}\label{sec:orient}
 
@@ -505,8 +508,8 @@ square--triangle interface, ferromagnetic coupling penalises them.
 Table~\ref{tab:counts} lists the two numbers. The ideal dodecagonal tiling has
 almost no contacts between squares, $N_{ss}/\Nt=(2\sqrt3-3)/16$ (in the
 inflation, $N_{ss}$ equals the number of $\m\m$ bonds of the parent), and
-$N_{12}/\Nt=\sqrt3/2$. Equation~(\ref{eq:highT}) was checked against the exact
-$\ln Z$ of an approximant.
+$N_{12}/\Nt=\sqrt3/2$. Equation~(\ref{eq:highT}) was checked against $\ln Z$
+of the 181-spin approximant.
 
 \begin{table}[h]
 \centering
@@ -525,15 +528,33 @@ ideal dodecagonal & $\tfrac{21}{16}-\tfrac38\sqrt3\simeq0.663$ & $\tfrac{2-\sqrt
 \label{tab:counts}
 \end{table}
 
-\subsection{Exact free energies}
+\subsection{Free energies from Kac--Ward determinants}\label{sec:kw}
 
-For a periodic approximant $\ln Z$ is obtained exactly at any temperature from
-the four Kac--Ward determinants of the torus~\cite{kacward1952} (Appendix~\ref{app:num}). The implementation reproduces
-brute-force enumeration on small tori, the Onsager and Houtappel free energies
-of the square and triangular lattices, the series~(\ref{eq:highT}), and at low
-temperature the values of Secs.~\ref{sec:gs} and~\ref{sec:entropy}:
-$\psi-K(\Nb-2\Nf)/N\to0.137$ at $K=3$ for $n=3$, against
-$s_0=0.1357$ from the count of perfect matchings.
+On a torus the partition function is a signed combination of four Kac--Ward
+terms~\cite{kacward1952},
+\begin{equation}\label{eq:kw}
+Z=2^N\cosh^{\Nb}\!K\;\tfrac12\bigl(-P_{00}+P_{10}+P_{01}+P_{11}\bigr),\qquad
+P_s(v)=\det\nolimits^{1/2}\bigl(1-v\Lambda_s\bigr),
+\end{equation}
+where each square root is continued from $P_s(0)=1$ and may change sign. For
+the curves below we do not evaluate this sum but use the \emph{largest-term
+estimate} $\ln Z\simeq N\ln2+\Nb\ln\cosh K+\max_s\ln|P_s|$, which requires only
+sparse determinants. The two are not equal in general: on a $4\times4$
+square-lattice torus at $K=0.65$ enumeration and Eq.~(\ref{eq:kw}) give
+$\ln Z=21.598$, the largest term $20.983$. The difference is of order one in
+$\ln Z$ when the four terms are comparable, but for frustrated couplings we have
+no bound on it. We therefore checked the estimate against Eq.~(\ref{eq:kw}) on
+the 181-spin approximant (Appendix~\ref{app:num}): at $K=0.60$ and $0.65$, on
+either side of the crossing discussed below, the two values of $\ln Z$ differ by
+$4\times10^{-4}$ and $6\times10^{-4}$ ($3\times10^{-6}$ per spin), at $K=1$ by
+$0.02$, and at $K=2$ and $3$ by $0.53$ and $0.63$ ($3\times10^{-3}$ per spin).
+For the 2521-spin approximant used in the figures the signed sum has not been
+evaluated; there the four terms differ by less than $1.4\times10^{-3}$ per
+spin. The estimate reproduces the Onsager and Houtappel free energies of the
+square and triangular lattices (on $24\times24$ tori, to $10^{-3}$ per spin),
+the series~(\ref{eq:highT}), and at low temperature the values of
+Secs.~\ref{sec:gs} and~\ref{sec:entropy}: $\psi-K(\Nb-2\Nf)/N\to0.137$ at $K=3$
+for $n=3$, against $s_0=0.1357$ from the count of perfect matchings.
 
 We compare, at the dodecagonal composition $\Nt/N_\square=4/\sqrt3$, the ideal
 tiling with two demixed states whose configurational entropy vanishes:
@@ -553,8 +574,8 @@ energy and $\Delta\psi$ stays below $0.03$ at all temperatures.
 \includegraphics[width=0.62\textwidth]{figures/fig_stability.pdf}
 \caption{Spin free-energy advantage per vertex, in units of $k_{\mathrm B}T$, of
 demixed states over the ideal dodecagonal tiling at the same composition
-(exact, approximant with $2521$ spins; square and triangular lattices from the
-closed forms). The horizontal line is the random-tiling entropy of the
+(largest-term Kac--Ward estimate, approximant with $2521$ spins; square and
+triangular lattices from the closed forms). The horizontal line is the random-tiling entropy of the
 dodecagonal phase. Dotted: leading term of Eq.~(\ref{eq:highT}).}
 \label{fig:stab}
 \end{figure}
@@ -569,7 +590,9 @@ demixing when $\Delta\psi>0.12$:
 k_{\mathrm B}T^*\simeq1.5\,J\quad\text{(triangular + square)},\qquad
 k_{\mathrm B}T\simeq1.0\,J\quad(\sigma\text{ + triangular}).
 \end{equation}
-The leading term of Eq.~(\ref{eq:highT}) alone gives $1.65J$. Hence an
+The leading term of Eq.~(\ref{eq:highT}) alone gives $1.65J$; on the 181-spin
+approximant the signed sum~(\ref{eq:kw}) gives $\Delta\psi=0.0987$ and $0.1220$ at
+$K=0.60$ and $0.65$, the same as the estimate to $10^{-5}$. Hence an
 antiferromagnetic coupling between particles that are free to rearrange
 destroys the dodecagonal phase below a temperature of order $J$, in favour of
 coexisting triangular and N\'eel-ordered square domains, whereas a
@@ -653,7 +676,7 @@ per particle.
 The configurational entropy of these tilings is much larger than for
 square--triangle tilings: filling the dodecagons of the $3.12.12$ arrangement
 independently gives $s_{\rm conf}\ge\ln4421/19=0.442$ per particle.
-Figure~\ref{fig:trstab} shows the exact spin free-energy advantage of the
+Figure~\ref{fig:trstab} shows the Kac--Ward estimate (Sec.~\ref{sec:kw}) of the spin free-energy advantage of the
 demixed state. Where the ground state selects, the random tiling becomes
 unstable only below
 $k_{\mathrm B}T^*\simeq0.65$, $0.42$, $0.85$, $1.06\,|J_\lambda|$ for
@@ -670,7 +693,7 @@ model is stable against the magnetic coupling at all temperatures.
 \includegraphics[width=0.62\textwidth]{figures/fig_tr_stability.pdf}
 \caption{Triangle--rhombus tilings: spin free-energy advantage per particle of
 the demixed state (triangular + thin-rhombus lattice) over the random tiling
-(exact, mean of two samples with $1590$ particles). Horizontal line: lower
+(largest-term Kac--Ward estimate, mean of two samples with $1590$ particles). Horizontal line: lower
 bound on the configurational entropy.}
 \label{fig:trstab}
 \end{figure}
@@ -698,7 +721,7 @@ entropies (random tiling minus demixed), so the random tiling is unstable below
 k_{\mathrm B}T^*(r)\simeq\frac{\Delta e(r)}{s_{\rm conf}+\Delta s_{\rm spin}}
 \ \longrightarrow\ 0.9\,(1-r)\,J_\lambda\quad(r\to1),
 \end{equation}
-which agrees with the boundary obtained from the exact free energies
+which agrees with the boundary obtained from the Kac--Ward free-energy estimates
 (Fig.~\ref{fig:trphase}b). The magnetically induced demixing is thus confined
 to $J_1<J_\lambda$ and to temperatures below $0.65J_\lambda$; it disappears
 continuously as the core-contact coupling reaches the edge coupling.
@@ -710,7 +733,7 @@ continuously as the core-contact coupling reaches the edge coupling.
 (a) Ground-state energy per particle of the tiling relative to the demixed
 state. (b) Stability boundary of the random tiling, using the lower bound
 $s_{\rm conf}=\ln4421/19$ (so the boundary is an upper bound on $T^*$): points
-from exact free energies of two samples, dotted line from the low-temperature
+from Kac--Ward free-energy estimates for two samples, dotted line from the low-temperature
 formula.}
 \label{fig:trphase}
 \end{figure}
@@ -738,7 +761,7 @@ Its ground states are the perfect matchings of the faces through tile edges
 Kasteleyn method~\cite{kasteleyn1961}. The residual entropy is $s_0=0.0625$ per particle for the
 approximant and $0.060\pm0.003$ for random-tiling samples, i.e.\ $0.16$--$0.17$
 per chain, a quarter of the value $\ln2$ of free chains; the same numbers are
-reached by the exact free energy at low temperature ($0.0625$ and $0.0653$ at
+reached by the Kac--Ward free-energy estimate at low temperature ($0.0625$ and $0.0653$ at
 $K=6$ for the approximant and one sample, against $0.0625$ and $0.0653$ from the
 count). The ground-state manifold is not frozen: only $3$--$7\%$ of the tile
 edges are never frustrated and $1$--$4\%$ always are
@@ -787,7 +810,8 @@ this protected regime. Its spin state is itself of interest: rigid staggered
 chains coupled by a geometry-generated mixture of ferromagnetic, antiferromagnetic
 and vanishing bonds, with a small residual entropy and no frozen backbone.
 
-Several simplifications should be kept in mind. The stability temperatures use
+Several simplifications should be kept in mind. The free energies on the tilings are largest-term Kac--Ward estimates, checked
+against the signed sum only on a 181-spin approximant. The stability temperatures use
 the ideal tiling (or a few random-tiling samples) as representative of the spin
 free energy of the random-tiling phase, neglect interfaces in the demixed
 state, and take the configurational entropy from the literature or from a lower
@@ -1092,13 +1116,26 @@ $\Nf$ as Theorem~\ref{thm:main} for $n\le3$.
 
 \paragraph{Counting and free energies.} Perfect matchings are counted with
 Kasteleyn orientations~\cite{kasteleyn1961,fisher1966} and partition functions
-with the four Kac--Ward determinants of the torus~\cite{kacward1952}, both by
-sparse factorisation; on the torus we use the largest of the four terms, which
-changes $\ln g$ or $\ln Z$ by $O(1)$. The free-energy code reproduces
-brute-force enumeration on small tori, the closed forms for the square,
-triangular and anisotropic triangular lattices~\cite{onsager1944,houtappel1950},
-the high-temperature series~(\ref{eq:highT}) to fifth order, and, at low
-temperature, the ground-state energies and the residual entropies obtained
+with Kac--Ward determinants~\cite{kacward1952}, both by sparse factorisation.
+On the torus four Pfaffians (determinants) enter with signs. For the matching
+counts we use the largest Pfaffian, which is within a factor two of the total.
+For the free energies we use the largest-term estimate of Sec.~\ref{sec:kw};
+it is \emph{not} the signed sum~(\ref{eq:kw}), and all free-energy curves and
+stability temperatures in Secs.~\ref{sec:finiteT} and~\ref{sec:tr} are
+estimates in this sense. The signed sum is evaluated for small systems from the
+eigenvalues $\lambda$ of $\Lambda_s$: $|P_s|=\prod|1-v\lambda|^{1/2}$, and the
+sign of $P_s(v)$ is $(-1)^{\nu}$ with $\nu$ half the number of real eigenvalues
+with $v\lambda>1$, since $P_s$ is a polynomial in $v$ whose real roots between
+$0$ and $v$ are $1/\lambda$. This reproduces brute-force enumeration in all
+cases tested (tori of $13$--$18$ spins of the square, triangular, $\sigma$ and
+$3^3.4^2$ lattices and of the smallest approximant, $K=0.3$--$2.5$), where the
+largest term is off by up to $14$ in $\ln Z$ for small frustrated tori. On the
+181-spin approximant the comparison is given in Sec.~\ref{sec:kw}. The
+largest-term estimate also agrees with the closed forms for the square,
+triangular and anisotropic triangular
+lattices~\cite{onsager1944,houtappel1950} on tori of several hundred spins,
+with the high-temperature series~(\ref{eq:highT}) to fifth order, and, at low
+temperature, with the ground-state energies and the residual entropies obtained
 independently from the matching counts (Secs.~\ref{sec:entropy}
 and~\ref{sec:tr}).
 
