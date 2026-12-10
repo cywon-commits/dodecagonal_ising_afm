@@ -548,9 +548,12 @@ the 181-spin approximant (Appendix~\ref{app:num}): at $K=0.60$ and $0.65$, on
 either side of the crossing discussed below, the two values of $\ln Z$ differ by
 $4\times10^{-4}$ and $6\times10^{-4}$ ($3\times10^{-6}$ per spin), at $K=1$ by
 $0.02$, and at $K=2$ and $3$ by $0.53$ and $0.63$ ($3\times10^{-3}$ per spin).
-For the 2521-spin approximant used in the figures the signed sum has not been
-evaluated; there the four terms differ by less than $1.4\times10^{-3}$ per
-spin. The estimate reproduces the Onsager and Houtappel free energies of the
+For the 2521-spin approximant used in the figures we evaluated the signed sum
+at the same couplings by continuing the square roots along a path in the
+complex $K$ plane (Appendix~\ref{app:num}): at $K=0.60$, $0.65$ and $1$ it
+coincides with the estimate to better than $10^{-7}$ per spin, and at $K=2$ and
+$3$ it is larger by $0.27$ and $0.62$ in $\ln Z$ ($1.1\times10^{-4}$ and
+$2.4\times10^{-4}$ per spin). The curves in the figures are the estimate. The estimate reproduces the Onsager and Houtappel free energies of the
 square and triangular lattices (on $24\times24$ tori, to $10^{-3}$ per spin),
 the series~(\ref{eq:highT}), and at low temperature the values of
 Secs.~\ref{sec:gs} and~\ref{sec:entropy}: $\psi-K(\Nb-2\Nf)/N\to0.137$ at $K=3$
@@ -590,9 +593,11 @@ demixing when $\Delta\psi>0.12$:
 k_{\mathrm B}T^*\simeq1.5\,J\quad\text{(triangular + square)},\qquad
 k_{\mathrm B}T\simeq1.0\,J\quad(\sigma\text{ + triangular}).
 \end{equation}
-The leading term of Eq.~(\ref{eq:highT}) alone gives $1.65J$; on the 181-spin
-approximant the signed sum~(\ref{eq:kw}) gives $\Delta\psi=0.0987$ and $0.1220$ at
-$K=0.60$ and $0.65$, the same as the estimate to $10^{-5}$. Hence an
+The leading term of Eq.~(\ref{eq:highT}) alone gives $1.65J$; the signed
+sum~(\ref{eq:kw}) gives $\Delta\psi=0.0988$ and $0.1221$ at $K=0.60$ and $0.65$
+for the 2521-spin approximant ($0.0987$ and $0.1220$ for 181 spins), identical
+to the estimate, so that $k_{\mathrm B}T^*=1.55J$ for the triangular--square
+coexistence does not depend on the approximation. Hence an
 antiferromagnetic coupling between particles that are free to rearrange
 destroys the dodecagonal phase below a temperature of order $J$, in favour of
 coexisting triangular and N\'eel-ordered square domains, whereas a
@@ -722,7 +727,14 @@ k_{\mathrm B}T^*(r)\simeq\frac{\Delta e(r)}{s_{\rm conf}+\Delta s_{\rm spin}}
 \ \longrightarrow\ 0.9\,(1-r)\,J_\lambda\quad(r\to1),
 \end{equation}
 which agrees with the boundary obtained from the Kac--Ward free-energy estimates
-(Fig.~\ref{fig:trphase}b). The magnetically induced demixing is thus confined
+(Fig.~\ref{fig:trphase}b). At the boundary we compared the estimate with the
+signed sum~(\ref{eq:kw}) for both samples at $r=0$ and $0.5$ and for one at
+$r=0.8$. The largest difference, $1.4\times10^{-3}$ per particle, occurs in one
+sample at $r=0$, where one of the four terms is negative ($P_{11}$ has a real
+zero at $K=1.4315$, below $K^*=1.54$) and $\ln Z$ is smaller than the estimate by
+$2.2$; in the other cases the difference is below $2\times10^{-4}$ per
+particle. The resulting shifts of $T^*$ are below $1\%$, smaller than the
+difference between the two samples. The magnetically induced demixing is thus confined
 to $J_1<J_\lambda$ and to temperatures below $0.65J_\lambda$; it disappears
 continuously as the core-contact coupling reaches the edge coupling.
 
@@ -810,8 +822,9 @@ this protected regime. Its spin state is itself of interest: rigid staggered
 chains coupled by a geometry-generated mixture of ferromagnetic, antiferromagnetic
 and vanishing bonds, with a small residual entropy and no frozen backbone.
 
-Several simplifications should be kept in mind. The free energies on the tilings are largest-term Kac--Ward estimates, checked
-against the signed sum only on a 181-spin approximant. The stability temperatures use
+Several simplifications should be kept in mind. The free-energy curves on the tilings are largest-term Kac--Ward estimates,
+checked against the signed sum at the stability boundaries and at a few lower
+temperatures, where the two differ by at most $1.4\times10^{-3}$ per particle. The stability temperatures use
 the ideal tiling (or a few random-tiling samples) as representative of the spin
 free energy of the random-tiling phase, neglect interfaces in the demixed
 state, and take the configurational entropy from the literature or from a lower
@@ -1129,8 +1142,18 @@ with $v\lambda>1$, since $P_s$ is a polynomial in $v$ whose real roots between
 $0$ and $v$ are $1/\lambda$. This reproduces brute-force enumeration in all
 cases tested (tori of $13$--$18$ spins of the square, triangular, $\sigma$ and
 $3^3.4^2$ lattices and of the smallest approximant, $K=0.3$--$2.5$), where the
-largest term is off by up to $14$ in $\ln Z$ for small frustrated tori. On the
-181-spin approximant the comparison is given in Sec.~\ref{sec:kw}. The
+largest term is off by up to $14$ in $\ln Z$ for small frustrated tori. For
+larger systems the signs are obtained by continuation: $P_s(K)$ is
+real-analytic with $P_s(0)=1$, and following $\arg\det$ continuously along
+$K(\tau)=\tau K+i\epsilon$ and back to the real axis gives the sign, since each
+simple real zero passed contributes a phase $\pi$ and complex-conjugate zeros
+contribute nothing. The step length is set from the local rate of change of the
+phase, so that changes cannot be aliased by multiples of $2\pi$; an earlier
+version with fixed steps failed in this way at one coupling. The continuation
+agrees with the eigenvalue method in all cases tested (16-, 13- and 181-spin
+tori), and the real zero it implies for one triangle--rhombus sample was located
+directly on the real axis. The comparisons with the largest-term estimate are
+given in Secs.~\ref{sec:kw} and~\ref{sec:tr}. The
 largest-term estimate also agrees with the closed forms for the square,
 triangular and anisotropic triangular
 lattices~\cite{onsager1944,houtappel1950} on tori of several hundred spins,

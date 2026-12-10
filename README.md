@@ -46,6 +46,7 @@ residual entropy, and dependence on the tiling.
 | `oddgraph.py` | odd-cluster matching estimate versus exact X |
 | `csp.py`, `csp_eval.py` | search for orientations with prescribed local environments (frustration of the local rules) |
 | `kw.py` | Ising free energy on periodic tilings from Kac-Ward determinants on the torus (the curves use the largest of the four terms: an estimate, not the signed sum), tiling constructors, local counts |
+| `kw_path.py`, `kw_path_ideal3.py`, `kw_path_tr.py`, `kw_path_check_tr.py` | signed four-term sum for large tori by continuation of the square roots in the complex K plane; comparison with the largest-term estimate on the 2521-spin approximant and on triangle-rhombus samples at the stability boundary |
 | `kw_signed.py`, `kw_check181.py` | signed four-term sum from the eigenvalues of the Kac-Ward matrices (small systems), validation against enumeration, comparison with the largest-term estimate on the 181-spin approximant |
 | `ftemp.py`, `tstar.py`, `ferro.py`, `fig_ftemp.py` | free-energy curves, stability temperature T*, ferromagnetic comparison, figure |
 | `tr_samples.py` | generate triangle-rhombus tilings from the square-shoulder repository (needs `numba`) |
